@@ -536,11 +536,134 @@
       min-height: 18px;
     }
 
-    /* Responsive */
+    /* Responsive (Mobile & Tablet) */
     @media (max-width: 768px) {
-      section { padding: 80px 6vw; }
-      .scroll-indicator { display: none; }
-      .contact-grid { grid-template-columns: 1fr; }
+      .top-header {
+        top: 16px;
+        right: 16px;
+      }
+
+      .menu-pill {
+        padding: 7px 14px;
+        font-size: 12px;
+      }
+
+      .circle-icon-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      #bg-word {
+        font-size: 24vw;
+      }
+
+      section {
+        min-height: auto;
+        padding: 84px 20px;
+      }
+
+      .hero {
+        min-height: 100dvh;
+        padding-bottom: 44px;
+      }
+
+      .hero-name {
+        font-size: 2.5rem;
+      }
+
+      .hero-role {
+        font-size: 2.3rem;
+      }
+
+      .hero-tagline,
+      .section-intro {
+        font-size: 14px;
+      }
+
+      .scroll-indicator {
+        display: none;
+      }
+
+      .glass-card {
+        padding: 18px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .skill-pill {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .contact-form input,
+      .contact-form textarea,
+      .submit-btn {
+        font-size: 15px;
+      }
+
+      .menu-overlay {
+        padding: 32px 24px;
+      }
+
+      .menu-nav a {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding: 72px 16px;
+      }
+
+      .hero-name {
+        font-size: 2.1rem;
+      }
+
+      .hero-role {
+        font-size: 1.95rem;
+      }
+
+      .section-label {
+        font-size: 1.9rem;
+      }
+
+      .glass-card {
+        padding: 16px;
+      }
+
+      .submit-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      section {
+        padding: 90px 6vw;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      section {
+        padding: 110px 10vw;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
