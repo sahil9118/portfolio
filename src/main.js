@@ -93,42 +93,16 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// 3b. Mobile View (default) / Desktop View Manual Switcher
-const btnMobileView = document.getElementById('btn-mobile-view');
-const btnDesktopView = document.getElementById('btn-desktop-view');
-const viewportMeta = document.querySelector('meta[name="viewport"]');
-
-function setLayoutMode(mode) {
-  const isDesktop = mode === 'desktop';
+// 3b. Responsive Mobile / Desktop Layout Synchronization
+function syncResponsiveLayout() {
+  const isDesktop = window.innerWidth >= 900;
   document.body.classList.toggle('view-desktop', isDesktop);
   document.body.classList.toggle('view-mobile', !isDesktop);
-
-  btnMobileView?.classList.toggle('is-active', !isDesktop);
-  btnDesktopView?.classList.toggle('is-active', isDesktop);
-  btnMobileView?.setAttribute('aria-pressed', String(!isDesktop));
-  btnDesktopView?.setAttribute('aria-pressed', String(isDesktop));
-
-  if (viewportMeta) {
-    if (isDesktop && window.screen.width < 1100) {
-      viewportMeta.setAttribute('content', 'width=1180');
-    } else {
-      viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1.0');
-    }
-  }
-
-  requestAnimationFrame(() => {
-    lenis.resize();
-    window.dispatchEvent(new Event('resize'));
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    updateScrollUI(window.scrollY / maxScroll);
-  });
+  lenis.resize();
 }
 
-// Always open in Mobile View by default
-setLayoutMode('mobile');
-
-btnMobileView?.addEventListener('click', () => setLayoutMode('mobile'));
-btnDesktopView?.addEventListener('click', () => setLayoutMode('desktop'));
+syncResponsiveLayout();
+window.addEventListener('resize', syncResponsiveLayout);
 
 // 4. Full-Screen Menu Overlay
 const menuBtn = document.getElementById('iz27l');
