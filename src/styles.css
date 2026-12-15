@@ -1241,3 +1241,35 @@ body::before {
 #ipgz5-4:hover #i61hk {
   transform: translate(3px, -3px);
 }
+
+/* Center & Tighten Hero Name Alignment (#ise2k-4 & #ipgz5) */
+#ise2k-4 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#ipgz5 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+#izvvl-5,
+#izvvl-2-4 {
+  margin: 0;
+  padding: 0;
+  line-height: 1.15;
+  text-align: center;
+}
+
+#ipgz5 a {
+  margin-top: 8px !important;
+}
