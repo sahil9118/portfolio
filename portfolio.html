@@ -586,6 +586,12 @@
 
       .glass-card {
         padding: 18px;
+        background: rgba(10, 15, 46, 0.78);
+      }
+
+      .contact-link-item {
+        background: rgba(10, 15, 46, 0.78);
+        word-break: break-word;
       }
 
       .projects-grid {
@@ -989,14 +995,16 @@
             onEnterBack: () => updateSceneForSection(sec)
           });
 
-          gsap.from(sec.querySelectorAll('.glass-card, .section-label, .skill-pill'), {
-            y: 28,
-            opacity: 0,
-            duration: 0.7,
-            stagger: 0.08,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: sec, start: 'top 78%' }
-          });
+          if (!isMobile) {
+            gsap.from(sec.querySelectorAll('.glass-card, .section-label, .skill-pill'), {
+              y: 28,
+              opacity: 0,
+              duration: 0.7,
+              stagger: 0.08,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: sec, start: 'top 78%' }
+            });
+          }
         });
 
         function updateSceneForSection(sec) {
