@@ -649,6 +649,10 @@
         width: 100%;
         text-align: center;
       }
+
+      .form-row-2 {
+        grid-template-columns: 1fr !important;
+      }
     }
 
     @media (min-width: 769px) and (max-width: 1024px) {
@@ -816,9 +820,14 @@
         </div>
 
         <form id="contact-form" class="glass-card contact-form">
-          <input type="text" name="from_name" placeholder="Your Name" required class="hover-target" />
-          <input type="email" name="reply_to" placeholder="Your Email" required class="hover-target" />
-          <textarea name="message" rows="3" placeholder="Your Message..." required class="hover-target"></textarea>
+          <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-purple); margin-bottom: 4px;">
+            SEND A MESSAGE (AUTO-REPLY ENABLED)
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;" class="form-row-2">
+            <input type="text" name="from_name" placeholder="Your Name" required class="hover-target" />
+            <input type="email" name="reply_to" placeholder="Your Email" required class="hover-target" />
+          </div>
+          <textarea name="message" rows="3" placeholder="Your message for Sahil..." required class="hover-target"></textarea>
           <button type="submit" class="submit-btn hover-target" id="send-btn">SEND MESSAGE</button>
           <div id="form-status" aria-live="polite"></div>
         </form>
