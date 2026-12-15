@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Sahil Sarjerao Khot — Data Analyst Portfolio. Python, SQL, Power BI, and 3D Interactive Experience."
+    />
+    <title>Sahil Sarjerao Khot — Data Analyst | 3D Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Kantumruy+Pro:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "lenis": "./node_modules/lenis/dist/lenis.mjs"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Preloader (#pwb-loading-wrap) -->
+    <div id="pwb-loading-wrap">
+      <div id="ioqi">
+        <div id="loading-text">
+          <span id="izk4b">Entering</span>
+          <span id="it7v8">Sahil's Portfolio</span>
+        </div>
+        <div id="loading-bar-wrap">
+          <div id="loading-bar"></div>
+        </div>
+      </div>
+      <div id="pwb-loading-page-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.2" opacity="0.85" />
+          <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-25 12 12)" stroke="white" stroke-width="1.2" />
+        </svg>
+        <span>SAHIL KHOT • DATA ANALYST</span>
+      </div>
+    </div>
+
+    <!-- Fixed 3D WebGL Canvas (#ilxh > #i1kf > canvas) -->
+    <div id="ilxh">
+      <div id="i1kf">
+        <canvas id="scene-canvas" data-engine="three.js r170"></canvas>
+      </div>
+    </div>
+
+    <!-- Persistent Fixed Header / Navigation (#iu07b) -->
+    <header id="iu07b">
+      <div id="iici9">
+        <button id="iz27l" type="button" aria-label="Open menu">
+          <svg width="24" height="10" viewBox="0 0 24 10" fill="none">
+            <line x1="0" y1="2" x2="24" y2="2" stroke="#ffffff" stroke-width="1.2" />
+            <line x1="0" y1="8" x2="24" y2="8" stroke="#ffffff" stroke-width="1.2" />
+          </svg>
+          <span id="irfiv">MENU</span>
+        </button>
+        <button id="i6ekg" type="button" aria-label="Toggle audio" data-muted="true">
+          <svg id="audio-icon-mute" width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <line x1="2" y1="8" x2="14" y2="8" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <svg id="audio-icon-on" width="14" height="14" viewBox="0 0 16 16" fill="none" style="display: none;">
+            <path d="M2 8C3.5 4 5.5 4 7 8C8.5 12 10.5 12 12 8C13 5.5 14 5.5 14.5 8" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Screen Menu Overlay (#iz3qu) -->
+    <div id="iz3qu" aria-hidden="true">
+      <div id="ixd79">
+        <div id="iici9-2">
+          <button id="close-menu-btn" type="button" aria-label="Close menu">
+            <span id="izvvl-5-2-2-2">CLOSE</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-contact-grid">
+        <div class="menu-contact-item">
+          <span class="menu-label">PHONE</span>
+          <a href="tel:8149142992">8149142992</a>
+        </div>
+        <div class="menu-contact-item">
+          <span class="menu-label">EMAIL</span>
+          <a href="mailto:khot8001@gmail.com">khot8001@gmail.com</a>
+        </div>
+        <div class="menu-contact-item">
+          <span class="menu-label">LOCATION</span>
+          <span>Devwadi, Tal: Shirala 415412</span>
+        </div>
+        <div class="menu-contact-item">
+          <span class="menu-label">LANGUAGES</span>
+          <span>Marathi • English • Hindi</span>
+        </div>
+      </div>
+
+      <!-- Visitor Auto-Reply Contact Form (EmailJS) -->
+      <form id="contact-form" class="menu-contact-form">
+        <div class="form-title">Send a Message (Auto-Reply Enabled)</div>
+        <div class="form-row">
+          <input type="text" id="visitor-name" name="from_name" placeholder="Your Name" required />
+          <input type="email" id="visitor-email" name="reply_to" placeholder="Your Email" required />
+        </div>
+        <textarea id="visitor-message" name="message" rows="2" placeholder="Your message for Sahil..." required></textarea>
+        <div class="form-actions">
+          <button type="submit" id="send-email-btn">SEND MESSAGE</button>
+          <span id="form-status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <a
+        id="i7ibo"
+        href="https://www.linkedin.com/in/sahil-khot-2458b72ba"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div id="izqgk">
+          Connect on <span id="igbjd">LinkedIn</span> &amp;
+          <span id="ilszi">Collaborate</span>
+        </div>
+        <div id="igdbj">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M7 17L17 7M17 7H8M17 7V16" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </a>
+    </div>
+
+    <!-- Scrollable Container (#i7fsr) -->
+    <main id="i7fsr">
+      <!-- Section 1: Hero (#ise2k-4) -->
+      <section id="ise2k-4">
+        <div id="ipgz5">
+          <h1 id="izvvl-5">Sahil Sarjerao Khot</h1>
+          <div id="izvvl-2-4">Data Analyst</div>
+        </div>
+        <div id="ipgz5-2">
+          <span id="izvvl-5-2">SCROLL TO EXPLORE</span>
+        </div>
+      </section>
+
+      <!-- Section 2: Summary & Experience (#ise2k) -->
+      <section id="ise2k" class="story-section">
+        <h2 id="izvvl" class="story-heading">Experience.</h2>
+        <div id="izvvl-2" class="story-body">
+          <p class="summary-lead">
+            Data Analyst with experience in developing database queries, creating data visualizations, and building interactive dashboards. Proficient in Python, SQL, and Power BI, with a strong focus on data cleaning, EDA, and automating data retrieval.
+          </p>
+          <div class="exp-card">
+            <div class="exp-role">Data Analyst</div>
+            <div class="exp-company">Infoyashonand Technology Pvt., Sangli • Sep 2026 – Present</div>
+            <ul class="exp-list">
+              <li>Analyze complex datasets to support business decision-making.</li>
+              <li>Develop and maintain database queries for data extraction &amp; manipulation.</li>
+              <li>Create data visualizations and reports to communicate insights.</li>
+              <li>Collaborate with cross-functional teams to improve data quality.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Skills & Certifications (#ise2k-2) -->
+      <section id="ise2k-2" class="story-section story-section--right">
+        <h2 id="izvvl-3" class="story-heading">Skills &amp; Certs.</h2>
+        <div id="izvvl-2-2" class="story-body">
+          <div class="skill-group">
+            <span class="skill-cat">Programming &amp; Databases</span>
+            <div class="skill-pills">
+              <span>Python</span><span>SQL</span><span>Database Management</span><span>CRUD</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skill-cat">Data Analysis &amp; BI</span>
+            <div class="skill-pills">
+              <span>Power BI</span><span>Dashboard Development</span><span>EDA</span><span>KPI Reporting</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skill-cat">Libraries &amp; Tools</span>
+            <div class="skill-pills">
+              <span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Jupyter</span><span>Tkinter</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skill-cat">Specialized &amp; IBM Certifications</span>
+            <div class="skill-pills">
+              <span>Generative AI</span><span>Encryption</span><span>Python Dev (IBM)</span><span>DevOps Dev (IBM)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Featured Projects (#ise2k-3) -->
+      <section id="ise2k-3" class="story-section">
+        <h2 id="izvvl-4" class="story-heading">Projects.</h2>
+        <div id="izvvl-2-3" class="story-body projects-grid">
+          <div class="project-card">
+            <div class="project-title">SQL Chatbot Using Generative AI</div>
+            <div class="project-desc">AI-powered chatbot converting natural language into automated SQL queries via Python &amp; SQL.</div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Password Manager</div>
+            <div class="project-desc">Secure credential manager built with Python, Tkinter GUI, encryption, and database management.</div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Python Sales Data Analysis Using SQL</div>
+            <div class="project-desc">End-to-end sales analysis with modular SQL operations and interactive insights dashboard.</div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Walmart Sales Analysis — Power BI</div>
+            <div class="project-desc">Interactive Power BI dashboard tracking revenue trends, product categories, and KPIs.</div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Blinkit Sales Analysis — Power BI</div>
+            <div class="project-desc">Outlet performance, product categories, and customer preference visual KPI reports.</div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Retail Sales Analysis — Jupyter</div>
+            <div class="project-desc">EDA with Pandas &amp; NumPy; sales trend visualizations using Matplotlib &amp; Seaborn.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Education & Final Footer (#ise2k-4-2) -->
+      <section id="ise2k-4-2">
+        <div id="ipgz5-3">
+          <div id="izvvl-5-3">
+            <span id="iwjrq">Data</span> is More
+          </div>
+          <div id="izvvl-2-4-2">
+            <span id="imw6j">Than a </span>Flat Table
+          </div>
+        </div>
+
+        <a
+          id="ipgz5-4"
+          href="https://www.linkedin.com/in/sahil-khot-2458b72ba"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div id="icjns">
+            <div class="promo-card-inner">
+              <div class="promo-badge">B.E / B.TECH • 2027 • GPA 5.90</div>
+              <div class="promo-title">D. Y. Patil Agriculture &amp; Technical University</div>
+              <div class="promo-brand">
+                <span>12th: 51% (2023) • 10th: 70.40% (2021)</span>
+              </div>
+            </div>
+          </div>
+          <div id="i61hk">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17L17 7M17 7H8M17 7V16" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </a>
+
+        <a
+          id="ipgz5-2-2"
+          href="mailto:khot8001@gmail.com"
+        >
+          <span id="izvvl-5-2-5">SAHIL KHOT • 8149142992 • KHOT8001@GMAIL.COM</span>
+        </a>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
