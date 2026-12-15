@@ -37,12 +37,13 @@ const lenis = new Lenis({
 const heroHeadline = document.getElementById('ipgz5');
 const heroScrollCue = document.getElementById('ipgz5-2');
 const finalSection = document.getElementById('ise2k-4-2');
+let isFinalInView = false;
 
 function updateScrollUI(progress) {
   dropScene.setScrollProgress(progress);
 
   // Hero elements fade/slide out as user scrolls past Section 1
-  if (progress > 0.03) {
+  if (progress > 0.012) {
     heroHeadline?.classList.add('is-scrolled-out');
     heroScrollCue?.classList.add('is-scrolled-out');
   } else {
@@ -50,12 +51,27 @@ function updateScrollUI(progress) {
     heroScrollCue?.classList.remove('is-scrolled-out');
   }
 
-  // Final section mounts when scrolled near the bottom
-  if (progress >= 0.85) {
+  // Final section mounts when visible in viewport or scrolled near the bottom
+  const rect = finalSection?.getBoundingClientRect();
+  const inViewport = rect ? rect.top < window.innerHeight * 0.92 && rect.bottom > 0 : false;
+  if (isFinalInView || inViewport || progress >= 0.72) {
     finalSection?.classList.add('is-visible');
   } else {
     finalSection?.classList.remove('is-visible');
   }
+}
+
+if (finalSection && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      isFinalInView = entries.some((entry) => entry.isIntersecting);
+      if (isFinalInView) {
+        finalSection.classList.add('is-visible');
+      }
+    },
+    { threshold: 0.12 }
+  );
+  observer.observe(finalSection);
 }
 
 lenis.on('scroll', ({ progress }) => {
@@ -76,6 +92,43 @@ function raf(time) {
   requestAnimationFrame(raf);
 }
 requestAnimationFrame(raf);
+
+// 3b. Mobile View (default) / Desktop View Manual Switcher
+const btnMobileView = document.getElementById('btn-mobile-view');
+const btnDesktopView = document.getElementById('btn-desktop-view');
+const viewportMeta = document.querySelector('meta[name="viewport"]');
+
+function setLayoutMode(mode) {
+  const isDesktop = mode === 'desktop';
+  document.body.classList.toggle('view-desktop', isDesktop);
+  document.body.classList.toggle('view-mobile', !isDesktop);
+
+  btnMobileView?.classList.toggle('is-active', !isDesktop);
+  btnDesktopView?.classList.toggle('is-active', isDesktop);
+  btnMobileView?.setAttribute('aria-pressed', String(!isDesktop));
+  btnDesktopView?.setAttribute('aria-pressed', String(isDesktop));
+
+  if (viewportMeta) {
+    if (isDesktop && window.screen.width < 1100) {
+      viewportMeta.setAttribute('content', 'width=1180');
+    } else {
+      viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1.0');
+    }
+  }
+
+  requestAnimationFrame(() => {
+    lenis.resize();
+    window.dispatchEvent(new Event('resize'));
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    updateScrollUI(window.scrollY / maxScroll);
+  });
+}
+
+// Always open in Mobile View by default
+setLayoutMode('mobile');
+
+btnMobileView?.addEventListener('click', () => setLayoutMode('mobile'));
+btnDesktopView?.addEventListener('click', () => setLayoutMode('desktop'));
 
 // 4. Full-Screen Menu Overlay
 const menuBtn = document.getElementById('iz27l');

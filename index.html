@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="./src/styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   </head>
-  <body>
+  <body class="view-mobile">
     <!-- Preloader (#pwb-loading-wrap) -->
     <div id="pwb-loading-wrap">
       <div id="ioqi">
@@ -49,6 +49,23 @@
     <!-- Persistent Fixed Header / Navigation (#iu07b) -->
     <header id="iu07b">
       <div id="iici9">
+        <div id="view-switcher" class="view-switcher" role="group" aria-label="Layout view switcher">
+          <button id="btn-mobile-view" type="button" class="view-btn is-active" aria-pressed="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+              <line x1="10" y1="18" x2="14" y2="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Mobile</span>
+          </button>
+          <button id="btn-desktop-view" type="button" class="view-btn" aria-pressed="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8" />
+              <line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Desktop</span>
+          </button>
+        </div>
         <button id="iz27l" type="button" aria-label="Open menu">
           <svg width="24" height="10" viewBox="0 0 24 10" fill="none">
             <line x1="0" y1="2" x2="24" y2="2" stroke="#ffffff" stroke-width="1.2" />
@@ -168,56 +185,59 @@
         </div>
       </section>
 
-      <!-- Section 2: Summary & Experience (#ise2k) -->
-      <section id="ise2k" class="story-section">
-        <h2 id="izvvl" class="story-heading">Experience.</h2>
-        <div id="izvvl-2" class="story-body">
-          <p class="summary-lead">
-            Data Analyst with experience in developing database queries, creating data visualizations, and building interactive dashboards. Proficient in Python, SQL, and Power BI, with a strong focus on data cleaning, EDA, and automating data retrieval.
-          </p>
-          <div class="exp-card">
-            <div class="exp-role">Data Analyst</div>
-            <div class="exp-company">Infoyashonand Technology Pvt., Sangli • Sep 2026 – Present</div>
-            <ul class="exp-list">
-              <li>Analyze complex datasets to support business decision-making.</li>
-              <li>Develop and maintain database queries for data extraction &amp; manipulation.</li>
-              <li>Create data visualizations and reports to communicate insights.</li>
-              <li>Collaborate with cross-functional teams to improve data quality.</li>
-            </ul>
+      <!-- Compact Experience + Skills Split Row -->
+      <div class="desktop-split-row">
+        <!-- Section 2: Summary & Experience (#ise2k) -->
+        <section id="ise2k" class="story-section">
+          <h2 id="izvvl" class="story-heading">Experience.</h2>
+          <div id="izvvl-2" class="story-body">
+            <p class="summary-lead">
+              Data Analyst with experience in developing database queries, creating data visualizations, and building interactive dashboards. Proficient in Python, SQL, and Power BI, with a strong focus on data cleaning, EDA, and automating data retrieval.
+            </p>
+            <div class="exp-card">
+              <div class="exp-role">Data Analyst</div>
+              <div class="exp-company">Infoyashonand Technology Pvt., Sangli • Sep 2026 – Present</div>
+              <ul class="exp-list">
+                <li>Analyze complex datasets to support business decision-making.</li>
+                <li>Develop and maintain database queries for data extraction &amp; manipulation.</li>
+                <li>Create data visualizations and reports to communicate insights.</li>
+                <li>Collaborate with cross-functional teams to improve data quality.</li>
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Section 3: Skills & Certifications (#ise2k-2) -->
-      <section id="ise2k-2" class="story-section story-section--right">
-        <h2 id="izvvl-3" class="story-heading">Skills &amp; Certs.</h2>
-        <div id="izvvl-2-2" class="story-body">
-          <div class="skill-group">
-            <span class="skill-cat">Programming &amp; Databases</span>
-            <div class="skill-pills">
-              <span>Python</span><span>SQL</span><span>Database Management</span><span>CRUD</span>
+        <!-- Section 3: Skills & Certifications (#ise2k-2) -->
+        <section id="ise2k-2" class="story-section story-section--right">
+          <h2 id="izvvl-3" class="story-heading">Skills &amp; Certs.</h2>
+          <div id="izvvl-2-2" class="story-body">
+            <div class="skill-group">
+              <span class="skill-cat">Programming &amp; Databases</span>
+              <div class="skill-pills">
+                <span>Python</span><span>SQL</span><span>Database Management</span><span>CRUD</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <span class="skill-cat">Data Analysis &amp; BI</span>
+              <div class="skill-pills">
+                <span>Power BI</span><span>Dashboard Development</span><span>EDA</span><span>KPI Reporting</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <span class="skill-cat">Libraries &amp; Tools</span>
+              <div class="skill-pills">
+                <span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Jupyter</span><span>Tkinter</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <span class="skill-cat">Specialized &amp; IBM Certifications</span>
+              <div class="skill-pills">
+                <span>Generative AI</span><span>Encryption</span><span>Python Dev (IBM)</span><span>DevOps Dev (IBM)</span>
+              </div>
             </div>
           </div>
-          <div class="skill-group">
-            <span class="skill-cat">Data Analysis &amp; BI</span>
-            <div class="skill-pills">
-              <span>Power BI</span><span>Dashboard Development</span><span>EDA</span><span>KPI Reporting</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <span class="skill-cat">Libraries &amp; Tools</span>
-            <div class="skill-pills">
-              <span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Jupyter</span><span>Tkinter</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <span class="skill-cat">Specialized &amp; IBM Certifications</span>
-            <div class="skill-pills">
-              <span>Generative AI</span><span>Encryption</span><span>Python Dev (IBM)</span><span>DevOps Dev (IBM)</span>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <!-- Section 4: Featured Projects (#ise2k-3) -->
       <section id="ise2k-3" class="story-section">
@@ -261,58 +281,57 @@
           </div>
         </div>
 
-        <a
-          id="ipgz5-4"
-          href="https://www.linkedin.com/in/sahil-khot-2458b72ba"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div id="icjns">
-            <div class="promo-card-inner">
-              <div class="promo-badge">B.E / B.TECH • 2027 • GPA 5.90</div>
-              <div class="promo-title">D. Y. Patil Agriculture &amp; Technical University</div>
-              <div class="promo-brand">
-                <span>12th: 51% (2023) • 10th: 70.40% (2021)</span>
-              </div>
-            </div>
-          </div>
-          <div id="i61hk">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M7 17L17 7M17 7H8M17 7V16" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-        </a>
-
-        <div id="ipgz5-2-2" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;">
+        <div class="footer-bottom-grid">
           <a
-            href="mailto:khot8001@gmail.com"
-            style="color:inherit;text-decoration:none;"
-          >
-            <span id="izvvl-5-2-5">SAHIL KHOT • 8149142992 • KHOT8001@GMAIL.COM</span>
-          </a>
-          <a
-            href="https://github.com/sahil9118"
+            id="ipgz5-4"
+            href="https://www.linkedin.com/in/sahil-khot-2458b72ba"
             target="_blank"
             rel="noopener noreferrer"
-            style="color:#ffffff;font-size:13px;letter-spacing:0.08em;text-decoration:underline;"
           >
-            • GITHUB.COM/SAHIL9118
+            <div id="icjns">
+              <div class="promo-card-inner">
+                <div class="promo-badge">B.E / B.TECH • 2027 • GPA 5.90</div>
+                <div class="promo-title">D. Y. Patil Agriculture &amp; Technical University</div>
+                <div class="promo-brand">
+                  <span>12th: 51% (2023) • 10th: 70.40% (2021)</span>
+                </div>
+              </div>
+            </div>
+            <div id="i61hk">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M7 17L17 7M17 7H8M17 7V16" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
           </a>
-        </div>
 
-        <!-- End-of-Scroll Auto-Reply Contact Form -->
-        <form id="footer-contact-form" class="footer-contact-form">
-          <div class="form-title">SEND A MESSAGE (AUTO-REPLY ENABLED)</div>
-          <div class="form-row">
-            <input type="text" name="from_name" placeholder="Your Name" required />
-            <input type="email" name="reply_to" placeholder="Your Email" required />
+          <!-- End-of-Scroll Auto-Reply Contact Form -->
+          <form id="footer-contact-form" class="footer-contact-form">
+            <div class="form-title">SEND A MESSAGE (AUTO-REPLY ENABLED)</div>
+            <div class="form-row">
+              <input type="text" name="from_name" placeholder="Your Name" required />
+              <input type="email" name="reply_to" placeholder="Your Email" required />
+            </div>
+            <textarea name="message" rows="2" placeholder="Your message for Sahil..." required></textarea>
+            <div class="form-actions">
+              <button type="submit" id="footer-send-btn">SEND MESSAGE</button>
+              <span id="footer-form-status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div id="ipgz5-2-2">
+            <a href="mailto:khot8001@gmail.com" class="footer-contact-link">
+              <span id="izvvl-5-2-5">SAHIL KHOT • 8149142992 • KHOT8001@GMAIL.COM</span>
+            </a>
+            <a
+              href="https://github.com/sahil9118"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-github-link"
+            >
+              GITHUB.COM/SAHIL9118
+            </a>
           </div>
-          <textarea name="message" rows="2" placeholder="Your message for Sahil..." required></textarea>
-          <div class="form-actions">
-            <button type="submit" id="footer-send-btn">SEND MESSAGE</button>
-            <span id="footer-form-status" aria-live="polite"></span>
-          </div>
-        </form>
+        </div>
       </section>
     </main>
 
