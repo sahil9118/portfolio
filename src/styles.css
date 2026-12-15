@@ -1620,7 +1620,7 @@ body.view-mobile #iz3qu #i7ibo-github {
    Compact, balanced typography & spacing — zero wasted vertical voids
    ========================================================================== */
 body.view-desktop #ise2k-4 {
-  min-height: 92dvh;
+  min-height: 78dvh;
 }
 
 body.view-desktop #izvvl-5 {
@@ -1673,14 +1673,14 @@ body.view-desktop .project-desc {
 
 /* Compact, balanced Desktop Final Section (#ise2k-4-2) */
 body.view-desktop #ise2k-4-2 {
-  margin-top: 36px;
+  margin-top: 20px;
   min-height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  padding: 24px 0 32px;
+  gap: 28px;
+  padding: 12px 0 64px;
 }
 
 body.view-desktop #izvvl-5-3,
