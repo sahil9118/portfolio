@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Github,
+  Code2,
   Linkedin,
   Mail,
   MapPin,
@@ -146,7 +146,7 @@ export default function App() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-cyan-400/50 hover:bg-cyan-500/10 transition-all text-xs font-medium"
             >
-              <Github className="w-3.5 h-3.5 text-cyan-400" />
+              <Code2 className="w-3.5 h-3.5 text-cyan-400" />
               GitHub
             </a>
           </nav>
@@ -184,7 +184,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-cyan-300 pt-1"
               >
-                <Github className="w-4 h-4" /> GitHub (sahil9118)
+                <Code2 className="w-4 h-4" /> GitHub (sahil9118)
               </a>
             </motion.div>
           )}
@@ -247,7 +247,7 @@ export default function App() {
                 className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-400/50 hover:text-cyan-300 transition-all"
                 aria-label="GitHub"
               >
-                <Github className="w-5 h-5" />
+                <Code2 className="w-5 h-5" />
               </a>
               <a
                 href={PROFILE.linkedin}
@@ -482,7 +482,7 @@ export default function App() {
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 hover:border-cyan-400/50 text-xs font-semibold transition-all"
                   >
-                    <Github className="w-4 h-4" />
+                    <Code2 className="w-4 h-4" />
                     GitHub
                   </a>
                   <a
@@ -682,7 +682,7 @@ export default function App() {
                 </a>
               </div>
               <div className="flex items-center gap-3 text-slate-200">
-                <Github className="w-5 h-5 text-purple-400" />
+                <Code2 className="w-5 h-5 text-purple-400" />
                 <a
                   href={PROFILE.github}
                   target="_blank"
