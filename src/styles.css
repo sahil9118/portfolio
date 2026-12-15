@@ -920,9 +920,9 @@ button {
 .footer-contact-form {
   position: fixed;
   left: 50%;
-  bottom: 84px;
+  bottom: 96px;
   transform: translate(-50%, 30px);
-  width: min(460px, calc(100vw - 32px));
+  width: min(420px, calc(100vw - 32px));
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -983,8 +983,17 @@ button {
 }
 
 @media (max-width: 480px) {
+  .story-body {
+    padding-left: 0;
+  }
+
+  #ipgz5-3 {
+    top: 8dvh;
+  }
+
   .footer-contact-form {
-    bottom: 64px;
-    padding: 14px;
+    bottom: 56px;
+    padding: 12px;
+    gap: 8px;
   }
 }
