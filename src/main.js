@@ -182,3 +182,30 @@ contactForm?.addEventListener('submit', async (e) => {
     sendBtn.disabled = false;
   }
 });
+
+const footerForm = document.getElementById('footer-contact-form');
+const footerStatus = document.getElementById('footer-form-status');
+const footerSendBtn = document.getElementById('footer-send-btn');
+
+footerForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!footerStatus || !footerSendBtn) return;
+
+  footerSendBtn.disabled = true;
+  footerStatus.textContent = 'Sending...';
+
+  try {
+    await window.emailjs.sendForm(
+      EMAILJS_SERVICE_ID,
+      EMAILJS_TEMPLATE_ID,
+      footerForm
+    );
+    footerStatus.textContent = 'Sent! A polite auto-reply has been sent to your email.';
+    footerForm.reset();
+  } catch (err) {
+    footerStatus.textContent = 'Could not send right now. Please try again.';
+    console.error('EmailJS error:', err);
+  } finally {
+    footerSendBtn.disabled = false;
+  }
+});
