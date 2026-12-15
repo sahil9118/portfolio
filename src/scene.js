@@ -10,7 +10,7 @@ export function createDropScene(canvas) {
     antialias: true,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -221,17 +221,24 @@ export function createDropScene(canvas) {
 
   const clock = new THREE.Clock();
   let rafId = 0;
+  let lastTime = 0;
 
   function animate() {
     rafId = requestAnimationFrame(animate);
     const elapsed = clock.getElapsedTime();
+    const dt = Math.min(elapsed - lastTime, 0.05);
+    lastTime = elapsed;
 
-    // Smoothly interpolate scroll
-    scrollProgress += (targetScroll - scrollProgress) * 0.08;
+    // Frame-rate-independent smooth scroll damping
+    const damp = 1 - Math.exp(-12 * Math.max(dt, 0.001));
+    scrollProgress += (targetScroll - scrollProgress) * damp;
+
+    // Responsive camera distance on narrow mobile screens
+    const mobileZOffset = camera.aspect < 0.85 ? (0.85 - camera.aspect) * 7.5 : 0;
 
     // Camera descends through canyon
     camera.position.y = THREE.MathUtils.lerp(1.5, -8.8, scrollProgress);
-    camera.position.z = THREE.MathUtils.lerp(11.0, 9.2, scrollProgress);
+    camera.position.z = THREE.MathUtils.lerp(11.0, 9.2, scrollProgress) + mobileZOffset;
     camera.lookAt(0, THREE.MathUtils.lerp(1.2, -9.2, scrollProgress), 0);
 
     // Orb follows descent and ignites into iridescent glow

@@ -24,11 +24,14 @@ const loadInterval = setInterval(() => {
   }
 }, 120);
 
-// 3. Lenis Smooth Scroll + Scroll-Driven UI
+// 3. Lenis Smooth Scroll + Scroll-Driven UI (Desktop & Mobile)
 const lenis = new Lenis({
-  duration: 1.25,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  lerp: 0.09,
   smoothWheel: true,
+  syncTouch: true,
+  syncTouchLerp: 0.1,
+  touchMultiplier: 1.35,
+  wheelMultiplier: 1.0,
 });
 
 const heroHeadline = document.getElementById('ipgz5');
@@ -58,6 +61,15 @@ function updateScrollUI(progress) {
 lenis.on('scroll', ({ progress }) => {
   updateScrollUI(progress);
 });
+
+window.addEventListener(
+  'scroll',
+  () => {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    updateScrollUI(window.scrollY / maxScroll);
+  },
+  { passive: true }
+);
 
 function raf(time) {
   lenis.raf(time);
