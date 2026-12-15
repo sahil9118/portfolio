@@ -24,13 +24,11 @@ const loadInterval = setInterval(() => {
   }
 }, 120);
 
-// 3. Lenis Smooth Scroll + Scroll-Driven UI (Desktop & Mobile)
+// 3. Lenis Smooth Scroll + Scroll-Driven UI (Desktop smoothWheel, Native touch on Mobile)
 const lenis = new Lenis({
   lerp: 0.09,
   smoothWheel: true,
-  syncTouch: true,
-  syncTouchLerp: 0.1,
-  touchMultiplier: 1.35,
+  syncTouch: false,
   wheelMultiplier: 1.0,
 });
 
@@ -38,26 +36,30 @@ const heroHeadline = document.getElementById('ipgz5');
 const heroScrollCue = document.getElementById('ipgz5-2');
 const finalSection = document.getElementById('ise2k-4-2');
 let isFinalInView = false;
+let wasHeroHidden = false;
+let wasFinalVisible = false;
+let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+function refreshScrollBounds() {
+  cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+}
 
 function updateScrollUI(progress) {
   dropScene.setScrollProgress(progress);
 
   // Hero elements fade/slide out as user scrolls past Section 1
-  if (progress > 0.012) {
-    heroHeadline?.classList.add('is-scrolled-out');
-    heroScrollCue?.classList.add('is-scrolled-out');
-  } else {
-    heroHeadline?.classList.remove('is-scrolled-out');
-    heroScrollCue?.classList.remove('is-scrolled-out');
+  const shouldHideHero = progress > 0.012;
+  if (shouldHideHero !== wasHeroHidden) {
+    wasHeroHidden = shouldHideHero;
+    heroHeadline?.classList.toggle('is-scrolled-out', shouldHideHero);
+    heroScrollCue?.classList.toggle('is-scrolled-out', shouldHideHero);
   }
 
   // Final section mounts when visible in viewport or scrolled near the bottom
-  const rect = finalSection?.getBoundingClientRect();
-  const inViewport = rect ? rect.top < window.innerHeight * 0.92 && rect.bottom > 0 : false;
-  if (isFinalInView || inViewport || progress >= 0.72) {
-    finalSection?.classList.add('is-visible');
-  } else {
-    finalSection?.classList.remove('is-visible');
+  const shouldShowFinal = isFinalInView || progress >= 0.72;
+  if (shouldShowFinal !== wasFinalVisible) {
+    wasFinalVisible = shouldShowFinal;
+    finalSection?.classList.toggle('is-visible', shouldShowFinal);
   }
 }
 
@@ -65,11 +67,12 @@ if (finalSection && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       isFinalInView = entries.some((entry) => entry.isIntersecting);
-      if (isFinalInView) {
+      if (isFinalInView && !wasFinalVisible) {
+        wasFinalVisible = true;
         finalSection.classList.add('is-visible');
       }
     },
-    { threshold: 0.12 }
+    { threshold: 0.08 }
   );
   observer.observe(finalSection);
 }
@@ -78,11 +81,16 @@ lenis.on('scroll', ({ progress }) => {
   updateScrollUI(progress);
 });
 
+let scrollTickPending = false;
 window.addEventListener(
   'scroll',
   () => {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    updateScrollUI(window.scrollY / maxScroll);
+    if (scrollTickPending) return;
+    scrollTickPending = true;
+    requestAnimationFrame(() => {
+      scrollTickPending = false;
+      updateScrollUI(window.scrollY / cachedMaxScroll);
+    });
   },
   { passive: true }
 );
@@ -98,11 +106,13 @@ function syncResponsiveLayout() {
   const isDesktop = window.innerWidth >= 900;
   document.body.classList.toggle('view-desktop', isDesktop);
   document.body.classList.toggle('view-mobile', !isDesktop);
+  refreshScrollBounds();
   lenis.resize();
 }
 
 syncResponsiveLayout();
 window.addEventListener('resize', syncResponsiveLayout);
+window.addEventListener('load', refreshScrollBounds);
 
 // 4. Full-Screen Menu Overlay
 const menuBtn = document.getElementById('iz27l');

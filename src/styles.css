@@ -1429,10 +1429,55 @@ body {
 }
 
 /* ==========================================================================
-   MOBILE VIEW (DEFAULT on load: body.view-mobile)
+   MOBILE VIEW (Optimized for Android & iPhone: body.view-mobile)
+   Tight vertical spacing + GPU-fast rendering (zero backdrop-blur scroll lag)
    ========================================================================== */
+body.view-mobile #i7fsr {
+  padding-bottom: 20px;
+}
+
 body.view-mobile #ise2k-4 {
-  min-height: 100dvh;
+  min-height: 76dvh;
+  padding: 16px;
+}
+
+body.view-mobile .story-heading {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+body.view-mobile .summary-lead {
+  margin-bottom: 10px;
+}
+
+body.view-mobile .skill-group {
+  margin-bottom: 8px;
+}
+
+/* Remove heavy compositor backdrop-filter & oversized shadows on scrolling mobile cards */
+body.view-mobile .exp-card,
+body.view-mobile .skill-pills span,
+body.view-mobile .project-card,
+body.view-mobile #icjns,
+body.view-mobile #i61hk,
+body.view-mobile .footer-contact-form,
+body.view-mobile #iz27l,
+body.view-mobile #i6ekg,
+body.view-mobile .hero-github-pill {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(11, 15, 30, 0.84);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+body.view-mobile .project-card:hover,
+body.view-mobile #ise2k-4-2.is-visible #ipgz5-4:hover {
+  transform: none;
+}
+
+body.view-mobile #ipgz5-4 {
+  will-change: opacity;
 }
 
 body.view-mobile #izvvl-5 {
@@ -1457,32 +1502,32 @@ body.view-mobile #ise2k-4-2 {
 body.view-mobile .desktop-split-row {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 22px;
 }
 
 body.view-mobile #ise2k-3 {
-  margin-top: 32px;
+  margin-top: 22px;
 }
 
 body.view-mobile .projects-grid {
   grid-template-columns: 1fr;
-  gap: 12px !important;
+  gap: 10px !important;
   max-width: 100%;
 }
 
 body.view-mobile .project-card {
-  padding: 14px 16px;
+  padding: 13px 15px;
 }
 
 body.view-mobile #ise2k-4-2 {
-  margin-top: 40px;
-  min-height: 82dvh;
+  margin-top: 24px;
+  min-height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  padding: 20px 0 32px;
+  gap: 14px;
+  padding: 12px 0 28px;
 }
 
 body.view-mobile #ipgz5-3 {
