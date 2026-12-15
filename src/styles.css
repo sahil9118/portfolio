@@ -24,6 +24,8 @@ html {
   scrollbar-width: none;
   -ms-overflow-style: none;
   overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html::-webkit-scrollbar,
@@ -604,101 +606,7 @@ button {
   color: var(--color-white);
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 992px) {
-  #izvvl-5 {
-    font-size: 40px;
-    line-height: 38px;
-  }
-
-  #izvvl-2-4 {
-    font-size: 44px;
-    line-height: 46px;
-  }
-
-  #izvvl-5-2,
-  #izvvl-5-2-5 {
-    font-weight: 300;
-  }
-
-  #icjns,
-  #i61hk {
-    height: 170px;
-  }
-
-  #izvvl-5-2-2-2 {
-    font-family: var(--font-serif-italic);
-    font-style: italic;
-    font-size: 40px;
-    line-height: 40px;
-  }
-}
-
-@media (max-width: 480px) {
-  #izvvl-5 {
-    font-size: 36px;
-    line-height: 36px;
-  }
-
-  #izvvl-2-4 {
-    font-size: 43px;
-    line-height: 44px;
-  }
-
-  #ise2k,
-  #ise2k-3 {
-    left: 0;
-    padding: 0 20px;
-    width: 100%;
-  }
-
-  #ise2k-2 {
-    right: 0dvw;
-    width: 100%;
-    padding: 0 20px;
-  }
-
-  #ipgz5-4 {
-    display: none;
-  }
-
-  #izvvl-5-3,
-  #imw6j {
-    font-size: 40px;
-    line-height: 40px;
-  }
-
-  #iwjrq,
-  #izvvl-2-4-2 {
-    font-size: 43px;
-    line-height: 44px;
-  }
-
-  #ipgz5-2-2 {
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-  }
-
-  #ise2k-4-2.is-visible #ipgz5-2-2 {
-    transform: translate(-50%, 0);
-  }
-
-  #izqgk,
-  #igbjd,
-  #ilszi {
-    font-size: 30px;
-    line-height: 32px;
-  }
-
-  #izvvl-5-2-2-2 {
-    font-size: 16px;
-    line-height: 16px;
-    font-family: var(--font-sans-reg);
-    font-style: normal;
-  }
-}
+/* Desktop layout preserved across all screen sizes (scaled via viewport) */
 
 /* Portfolio Enhancements (Experience, Skills, Projects, Menu Contact) */
 .menu-contact-grid {
@@ -821,15 +729,6 @@ button {
   color: rgba(255, 255, 255, 0.76);
 }
 
-@media (max-width: 480px) {
-  .menu-contact-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    left: 20px;
-    top: 76px;
-  }
-}
-
 /* Visitor Auto-Reply Contact Form (EmailJS) */
 .menu-contact-form {
   position: fixed;
@@ -905,17 +804,6 @@ button {
   color: rgba(255, 255, 255, 0.82);
 }
 
-@media (max-width: 480px) {
-  .menu-contact-form {
-    top: 320px;
-    left: 20px;
-    width: calc(100vw - 40px);
-  }
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* End-of-Scroll Auto-Reply Contact Form (#ise2k-4-2) */
 .footer-contact-form {
   position: fixed;
@@ -980,22 +868,6 @@ button {
 #footer-form-status {
   font-size: 12.5px;
   color: rgba(255, 255, 255, 0.85);
-}
-
-@media (max-width: 480px) {
-  .story-body {
-    padding-left: 0;
-  }
-
-  #ipgz5-3 {
-    top: 8dvh;
-  }
-
-  .footer-contact-form {
-    bottom: 56px;
-    padding: 12px;
-    gap: 8px;
-  }
 }
 
 
@@ -1243,22 +1115,4 @@ body {
   margin: 0;
   line-height: 1.2;
   text-align: center;
-}
-
-/* Responsive Polish */
-@media (max-width: 768px) {
-  #i7ibo-github {
-    left: 20px;
-    right: auto;
-    bottom: 96px;
-  }
-
-  .project-card {
-    padding: 14px 16px;
-  }
-
-  #ipgz5-2-2 {
-    justify-content: center !important;
-    text-align: center;
-  }
 }
