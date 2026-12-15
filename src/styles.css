@@ -997,3 +997,217 @@ button {
     gap: 8px;
   }
 }
+
+
+/* ==========================================================================
+   PREMIUM UI/UX REDESIGN LAYER
+   Dark Navy/Black • Electric Blue (#3b82f6) • Purple (#8b5cf6) • Cyan (#06b6d4)
+   ========================================================================== */
+
+:root {
+  --ui-bg-deep: #050711;
+  --ui-surface: rgba(13, 18, 36, 0.58);
+  --ui-surface-hover: rgba(20, 28, 54, 0.78);
+  --ui-border: rgba(255, 255, 255, 0.12);
+  --ui-border-glow: rgba(59, 130, 246, 0.55);
+  --ui-blue: #3b82f6;
+  --ui-purple: #8b5cf6;
+  --ui-cyan: #06b6d4;
+  --ui-text-muted: #94a3b8;
+  --ui-shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(59, 130, 246, 0.08);
+}
+
+html,
+body {
+  background-color: var(--ui-bg-deep);
+}
+
+/* Subtle animated ambient gradient aura behind the 3D scene */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(59, 130, 246, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.14), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.08), transparent 55%);
+  animation: uiAmbientShift 18s ease-in-out infinite alternate;
+}
+
+@keyframes uiAmbientShift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-2%, 2%, 0) scale(1.05);
+  }
+}
+
+/* Modern Glassmorphism Navigation Button */
+#menu-toggle-btn {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(10, 15, 30, 0.65);
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#menu-toggle-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--ui-cyan);
+  box-shadow: 0 10px 28px rgba(6, 182, 212, 0.22);
+}
+
+/* Menu Overlay Glassmorphism */
+#menu-overlay {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: rgba(5, 7, 17, 0.92);
+}
+
+/* Premium Project Cards */
+.projects-grid {
+  gap: 18px !important;
+}
+
+.project-card {
+  position: relative;
+  background: var(--ui-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--ui-border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: var(--ui-shadow-premium);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s ease,
+              background 0.32s ease,
+              box-shadow 0.32s ease;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.35), rgba(139, 92, 246, 0.35), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  background: var(--ui-surface-hover);
+  border-color: var(--ui-border-glow);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.7), 0 0 28px rgba(59, 130, 246, 0.2);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.project-desc {
+  color: var(--ui-text-muted);
+  line-height: 1.6;
+}
+
+/* Education & LinkedIn Promo Card */
+#ipgz5-4,
+#i7ibo {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: 18px;
+  box-shadow: var(--ui-shadow-premium);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#ipgz5-4:hover,
+#i7ibo:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 26px rgba(139, 92, 246, 0.22);
+}
+
+/* Modern Contact Forms & Inputs */
+.footer-contact-form,
+#contact-form {
+  background: var(--ui-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--ui-border);
+  border-radius: 18px;
+  box-shadow: var(--ui-shadow-premium);
+}
+
+.footer-contact-form input,
+.footer-contact-form textarea,
+#contact-form input,
+#contact-form textarea {
+  background: rgba(5, 7, 17, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.footer-contact-form input:focus,
+.footer-contact-form textarea:focus,
+#contact-form input:focus,
+#contact-form textarea:focus {
+  outline: none !important;
+  border-color: var(--ui-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18) !important;
+}
+
+/* Modern Gradient Action Buttons */
+#footer-send-btn,
+#send-email-btn {
+  background: linear-gradient(135deg, var(--ui-blue), var(--ui-purple)) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  box-shadow: 0 8px 22px rgba(59, 130, 246, 0.35);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease !important;
+}
+
+#footer-send-btn:hover,
+#send-email-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 12px 28px rgba(139, 92, 246, 0.45);
+}
+
+/* Responsive Polish */
+@media (max-width: 768px) {
+  .project-card {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  #ipgz5-2-2 {
+    justify-content: center !important;
+    text-align: center;
+  }
+}
