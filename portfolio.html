@@ -6,21 +6,16 @@
   <meta name="theme-color" content="#030308" />
   <title>Sahil Khot — Data Analyst | 3D Portfolio</title>
 
-  <!-- Fonts: Cormorant Garamond (italic serif) & Space Grotesk / Inter (sans-serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
 
-  <!-- Three.js, GSAP + ScrollTrigger, EmailJS from CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 
   <style>
-    /* =========================================
-       CSS VARIABLES & RESET
-       ========================================= */
     :root {
       --bg-void: #030308;
       --bg-navy: #0a0f2e;
@@ -28,11 +23,14 @@
       --accent-purple: #8b6cf7;
       --text-primary: #e8e8f0;
       --text-muted: #8a8aa0;
-      --glass-bg: rgba(10, 15, 46, 0.42);
+      --glass-bg: rgba(10, 15, 46, 0.56);
       --glass-border: rgba(232, 232, 240, 0.14);
       --glass-border-hover: rgba(139, 108, 247, 0.65);
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container-max: 1400px;
+      --gutter: clamp(16px, 5vw, 80px);
+      --header-edge: clamp(16px, 3vw, 28px);
     }
 
     *, *::before, *::after {
@@ -45,13 +43,13 @@
       background-color: var(--bg-void);
       color: var(--text-primary);
       font-family: var(--font-sans);
+      font-size: 16px;
       scroll-behavior: smooth;
       scrollbar-width: none;
+      overflow-x: hidden;
     }
 
-    html::-webkit-scrollbar {
-      display: none;
-    }
+    html::-webkit-scrollbar { display: none; }
 
     body {
       background-color: var(--bg-void);
@@ -64,21 +62,17 @@
     a { color: inherit; text-decoration: none; }
     button { background: none; border: none; color: inherit; font: inherit; cursor: none; }
 
-    /* =========================================
-       SUBTLE FILM-GRAIN OVERLAY
-       ========================================= */
+    /* Static Film-Grain Overlay (disabled on low-end via JS) */
     .film-grain {
       position: fixed;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      opacity: 0.045;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* =========================================
-       CUSTOM CURSOR
-       ========================================= */
+    /* Custom Cursor */
     .cursor-dot,
     .cursor-ring {
       position: fixed;
@@ -87,7 +81,8 @@
       pointer-events: none;
       z-index: 9999;
       border-radius: 50%;
-      transform: translate(-50%, -50%);
+      will-change: transform;
+      transform: translate3d(-50%, -50%, 0);
     }
 
     .cursor-dot {
@@ -100,40 +95,26 @@
       width: 32px;
       height: 32px;
       border: 1px solid rgba(232, 232, 240, 0.45);
-      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     body.cursor-hover .cursor-ring {
-      width: 52px;
-      height: 52px;
+      transform: translate3d(-50%, -50%, 0) scale(1.55);
       border-color: var(--accent-purple);
-      background-color: rgba(139, 108, 247, 0.08);
     }
 
-    @media (pointer: coarse) {
-      body { cursor: auto; }
-      button, a { cursor: pointer; }
-      .cursor-dot, .cursor-ring { display: none; }
-    }
+    body.low-end { cursor: auto; }
+    body.low-end button, body.low-end a { cursor: pointer; }
+    body.low-end .cursor-dot,
+    body.low-end .cursor-ring,
+    body.low-end .film-grain { display: none; }
 
-    /* =========================================
-       3D CANVAS & HUGE BACKGROUND SERIF WORD
-       ========================================= */
-    #webgl-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 1;
-      pointer-events: none;
-    }
-
+    /* Perfectly Centered 3D Canvas & Background Word */
     .bg-word-wrap {
       position: fixed;
       inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
@@ -143,56 +124,62 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 300;
-      font-size: clamp(7rem, 20vw, 18rem);
+      font-size: clamp(5.5rem, 20vw, 18rem);
       letter-spacing: -0.04em;
       color: rgba(232, 232, 240, 0.09);
       user-select: none;
-      transition: opacity 0.4s ease, transform 0.6s ease;
+      will-change: transform, opacity;
+      transition: opacity 0.35s ease, transform 0.5s ease;
     }
 
-    /* =========================================
-       TOP-RIGHT HEADER (MENU PILL + CIRCLE)
-       ========================================= */
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Top-Right Header */
     .top-header {
       position: fixed;
-      top: 24px;
-      right: 24px;
+      top: var(--header-edge);
+      right: var(--header-edge);
       z-index: 100;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 0.625rem;
     }
 
     .menu-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 16px;
+      gap: 0.625rem;
+      padding: 0.5rem 1rem;
       border-radius: 999px;
       border: 1px solid var(--glass-border);
-      background: rgba(3, 3, 8, 0.55);
-      backdrop-filter: blur(10px);
-      font-size: 13px;
+      background: rgba(3, 3, 8, 0.65);
+      font-size: 0.8125rem;
       letter-spacing: 0.08em;
-      transition: border-color 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .menu-pill:hover {
       border-color: var(--accent-blue);
-      background: rgba(74, 108, 247, 0.14);
+      transform: translateY(-1px);
     }
 
     .circle-icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 2.25rem;
+      height: 2.25rem;
       border-radius: 50%;
       border: 1px solid var(--glass-border);
-      background: rgba(3, 3, 8, 0.55);
-      backdrop-filter: blur(10px);
+      background: rgba(3, 3, 8, 0.65);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .circle-icon-btn:hover {
@@ -201,30 +188,26 @@
     }
 
     .circle-dot {
-      width: 8px;
-      height: 8px;
+      width: 0.5rem;
+      height: 0.5rem;
       border-radius: 50%;
       background: var(--accent-blue);
-      box-shadow: 0 0 10px var(--accent-blue);
     }
 
-    /* =========================================
-       FULLSCREEN OVERLAY MENU
-       ========================================= */
+    /* Fullscreen Overlay Menu (no heavy backdrop blur) */
     .menu-overlay {
       position: fixed;
       inset: 0;
       z-index: 200;
       background: rgba(3, 3, 8, 0.96);
-      backdrop-filter: blur(18px);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 40px 8vw;
+      padding: 2.5rem var(--gutter);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
     .menu-overlay.is-open {
@@ -235,34 +218,34 @@
 
     .menu-close {
       position: fixed;
-      top: 24px;
-      right: 24px;
-      padding: 8px 18px;
+      top: var(--header-edge);
+      right: var(--header-edge);
+      padding: 0.5rem 1.125rem;
       border-radius: 999px;
       border: 1px solid var(--glass-border);
-      font-size: 13px;
+      font-size: 0.8125rem;
       letter-spacing: 0.08em;
-    }
-
-    .menu-close:hover {
-      border-color: var(--accent-purple);
     }
 
     .menu-nav {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 0.875rem;
+      max-width: var(--container-max);
+      width: 100%;
+      margin-inline: auto;
     }
 
     .menu-nav a {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 300;
-      font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+      font-size: clamp(2.2rem, 5.5vw, 4.5rem);
       line-height: 1.05;
       color: var(--text-muted);
-      transition: color 0.25s ease, transform 0.25s ease;
       width: fit-content;
+      will-change: transform;
+      transition: color 0.25s ease, transform 0.25s ease;
     }
 
     .menu-nav a:hover {
@@ -270,17 +253,19 @@
       transform: translateX(12px);
     }
 
-    /* =========================================
-       MAIN CONTENT & SECTIONS
-       ========================================= */
+    /* Consistent Layout System */
     main {
       position: relative;
       z-index: 10;
     }
 
     section {
-      min-height: 100vh;
-      padding: 100px 7vw;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-block: clamp(4rem, 8vh, 6.5rem);
+      padding-inline: var(--gutter);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -290,11 +275,11 @@
     /* Hero Section */
     .hero {
       justify-content: flex-end;
-      padding-bottom: 56px;
+      padding-bottom: clamp(2.5rem, 6vh, 4rem);
     }
 
     .hero-name {
-      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      font-size: clamp(2.25rem, 6vw, 5.2rem);
       font-weight: 400;
       letter-spacing: -0.03em;
       line-height: 1.02;
@@ -304,33 +289,33 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 300;
-      font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+      font-size: clamp(2rem, 5.5vw, 4.8rem);
       color: var(--accent-blue);
       line-height: 1.05;
-      margin-bottom: 14px;
+      margin-bottom: 0.875rem;
     }
 
     .hero-tagline {
-      max-width: 460px;
-      font-size: 15px;
+      max-width: 30rem;
+      font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
       line-height: 1.6;
       color: var(--text-muted);
     }
 
     .scroll-indicator {
       position: absolute;
-      right: 7vw;
-      bottom: 56px;
-      font-size: 12px;
+      right: var(--gutter);
+      bottom: clamp(2.5rem, 6vh, 4rem);
+      font-size: 0.75rem;
       letter-spacing: 0.14em;
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 0.625rem;
     }
 
     .scroll-line {
-      width: 36px;
+      width: 2.25rem;
       height: 1px;
       background: var(--text-muted);
     }
@@ -340,151 +325,150 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 300;
-      font-size: clamp(2.2rem, 4vw, 3.2rem);
-      margin-bottom: 10px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 0.625rem;
       color: var(--text-primary);
     }
 
     .section-intro {
-      max-width: 460px;
-      font-size: 15px;
+      max-width: 30rem;
+      font-size: clamp(0.9375rem, 1.1vw, 1rem);
       line-height: 1.6;
       color: var(--text-muted);
-      margin-bottom: 24px;
+      margin-bottom: 1.5rem;
     }
 
-    /* Glassmorphism Cards */
+    /* Glassmorphism Cards (max 8px blur, transform-only hover) */
     .glass-card {
       background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--glass-border);
       border-radius: 12px;
-      padding: 24px;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      padding: clamp(1.125rem, 2.5vw, 1.5rem);
+      will-change: transform;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .glass-card:hover {
       transform: translateY(-4px);
       border-color: var(--glass-border-hover);
-      box-shadow: 0 12px 36px rgba(74, 108, 247, 0.14);
     }
 
-    /* Experience Section */
+    /* Experience (aligned to same left edge, fluid 280px–380px) */
     .exp-wrap {
-      max-width: 540px;
+      width: 100%;
+      max-width: clamp(280px, 34vw, 380px);
     }
 
     .exp-title {
-      font-size: 20px;
+      font-size: 1.25rem;
       font-weight: 500;
-      margin-bottom: 4px;
+      margin-bottom: 0.25rem;
     }
 
     .exp-meta {
-      font-size: 14px;
+      font-size: 0.875rem;
       color: var(--accent-purple);
-      margin-bottom: 14px;
+      margin-bottom: 0.875rem;
     }
 
     .exp-bullets {
-      padding-left: 18px;
+      padding-left: 1.125rem;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 14px;
+      gap: 0.5rem;
+      font-size: 0.875rem;
       line-height: 1.55;
       color: var(--text-muted);
     }
 
-    /* Projects Section */
+    /* Projects Grid */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      max-width: 980px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 62rem;
     }
 
     .project-tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: 0.75rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-blue);
-      margin-bottom: 8px;
+      margin-bottom: 0.5rem;
     }
 
     .project-title {
-      font-size: 18px;
+      font-size: 1.125rem;
       font-weight: 500;
-      margin-bottom: 8px;
+      margin-bottom: 0.5rem;
     }
 
     .project-desc {
-      font-size: 14px;
+      font-size: 0.875rem;
       line-height: 1.55;
       color: var(--text-muted);
     }
 
-    /* Skills Section */
+    /* Skills */
     .skills-wrap {
-      max-width: 680px;
+      max-width: 42rem;
     }
 
     .skills-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 0.75rem;
     }
 
     .skill-pill {
-      padding: 10px 20px;
+      padding: 0.625rem 1.25rem;
       border-radius: 999px;
       border: 1px solid var(--glass-border);
       background: var(--glass-bg);
-      backdrop-filter: blur(10px);
-      font-size: 14px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      font-size: 0.875rem;
+      will-change: transform;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .skill-pill:hover {
       border-color: var(--accent-blue);
-      box-shadow: 0 0 18px rgba(74, 108, 247, 0.35);
       transform: translateY(-2px);
     }
 
-    /* Contact Section */
+    /* Contact */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1.2fr;
-      gap: 28px;
-      max-width: 900px;
+      gap: 1.75rem;
+      max-width: 56rem;
+      width: 100%;
       align-items: start;
     }
 
     .contact-links {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 0.875rem;
     }
 
     .contact-link-item {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding: 14px 18px;
+      gap: 0.125rem;
+      padding: 0.875rem 1.125rem;
       border-radius: 12px;
       border: 1px solid var(--glass-border);
       background: var(--glass-bg);
-      transition: border-color 0.25s ease;
-    }
-
-    .contact-link-item:hover {
-      border-color: var(--accent-purple);
+      word-break: break-word;
+      font-size: 0.9375rem;
     }
 
     .contact-link-label {
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.1em;
       color: var(--text-muted);
     }
@@ -492,21 +476,20 @@
     .contact-form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 0.75rem;
     }
 
     .contact-form input,
     .contact-form textarea {
       width: 100%;
-      padding: 12px 14px;
+      padding: 0.75rem 0.875rem;
       border-radius: 10px;
       border: 1px solid var(--glass-border);
-      background: rgba(3, 3, 8, 0.6);
+      background: rgba(3, 3, 8, 0.7);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: 0.9375rem;
       outline: none;
-      transition: border-color 0.25s ease;
     }
 
     .contact-form input:focus,
@@ -516,189 +499,84 @@
 
     .submit-btn {
       align-self: flex-start;
-      padding: 10px 22px;
+      padding: 0.625rem 1.375rem;
       border-radius: 999px;
       border: 1px solid var(--accent-blue);
-      background: rgba(74, 108, 247, 0.16);
-      font-size: 13px;
+      background: rgba(74, 108, 247, 0.18);
+      font-size: 0.8125rem;
       letter-spacing: 0.08em;
-      transition: background-color 0.25s ease, transform 0.25s ease;
+      will-change: transform;
+      transition: transform 0.25s ease;
     }
 
-    .submit-btn:hover {
-      background: rgba(74, 108, 247, 0.35);
-      transform: translateY(-2px);
-    }
+    .submit-btn:hover { transform: translateY(-2px); }
 
     #form-status {
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: var(--accent-purple);
-      min-height: 18px;
+      min-height: 1.125rem;
     }
 
-    /* Responsive (Mobile & Tablet) */
+    /* =========================================
+       MEDIA QUERIES: 1024px, 768px, 480px
+       ========================================= */
+    @media (max-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 768px) {
-      .top-header {
-        top: 16px;
-        right: 16px;
-      }
-
-      .menu-pill {
-        padding: 7px 14px;
-        font-size: 12px;
-      }
-
-      .circle-icon-btn {
-        width: 34px;
-        height: 34px;
-      }
-
-      #bg-word {
-        font-size: 24vw;
-      }
-
       section {
         min-height: auto;
-        padding: 84px 20px;
+        padding-block: 4.5rem;
       }
 
       .hero {
         min-height: 100dvh;
-        padding-bottom: 44px;
       }
 
-      .hero-name {
-        font-size: 2.5rem;
+      .scroll-indicator { display: none; }
+
+      .exp-wrap {
+        max-width: 100%;
+        margin-inline: auto;
       }
 
-      .hero-role {
-        font-size: 2.3rem;
-      }
-
-      .hero-tagline,
-      .section-intro {
-        font-size: 14px;
-      }
-
-      .scroll-indicator {
-        display: none;
-      }
-
-      .glass-card {
-        padding: 18px;
-        background: rgba(10, 15, 46, 0.78);
-      }
-
-      .contact-link-item {
-        background: rgba(10, 15, 46, 0.78);
-        word-break: break-word;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .skill-pill {
-        padding: 8px 14px;
-        font-size: 13px;
-      }
-
+      .projects-grid,
       .contact-grid {
         grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      .contact-form input,
-      .contact-form textarea,
-      .submit-btn {
-        font-size: 15px;
-      }
-
-      .menu-overlay {
-        padding: 32px 24px;
-      }
-
-      .menu-nav a {
-        font-size: 2.2rem;
       }
     }
 
     @media (max-width: 480px) {
-      section {
-        padding: 72px 16px;
-      }
-
-      .hero-name {
-        font-size: 2.1rem;
-      }
-
-      .hero-role {
-        font-size: 1.95rem;
-      }
-
-      .section-label {
-        font-size: 1.9rem;
-      }
-
-      .glass-card {
-        padding: 16px;
+      .exp-wrap {
+        text-align: left;
       }
 
       .submit-btn {
         width: 100%;
         text-align: center;
       }
-
-      .form-row-2 {
-        grid-template-columns: 1fr !important;
-      }
-    }
-
-    @media (min-width: 769px) and (max-width: 1024px) {
-      section {
-        padding: 90px 6vw;
-      }
-
-      .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .contact-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-      }
-    }
-
-    @media (min-width: 1440px) {
-      section {
-        padding: 110px 10vw;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .glass-card, .skill-pill, .menu-overlay { transition: none; }
+      * { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body>
-  <!-- Film-Grain Overlay -->
   <div class="film-grain" aria-hidden="true"></div>
-
-  <!-- Custom Cursor -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
 
-  <!-- Huge Background Serif Word -->
   <div class="bg-word-wrap" aria-hidden="true">
     <div id="bg-word">Data®</div>
   </div>
 
-  <!-- Three.js Canvas -->
   <canvas id="webgl-canvas"></canvas>
 
-  <!-- Top-Right Header -->
   <header class="top-header">
     <button class="menu-pill hover-target" id="open-menu" aria-label="Open menu">
       <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
@@ -712,7 +590,6 @@
     </button>
   </header>
 
-  <!-- Fullscreen Overlay Menu -->
   <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
     <button class="menu-close hover-target" id="close-menu">CLOSE</button>
     <nav class="menu-nav">
@@ -726,7 +603,6 @@
   </div>
 
   <main>
-    <!-- 1. Hero -->
     <section class="hero" id="home" data-word="Data®" data-color="#4a6cf7">
       <h1 class="hero-name">Sahil Khot</h1>
       <div class="hero-role">Data Analyst</div>
@@ -739,7 +615,6 @@
       </div>
     </section>
 
-    <!-- 2. Experience -->
     <section id="experience" data-word="Data®" data-color="#4a6cf7">
       <div class="exp-wrap">
         <h2 class="section-label">Experience.</h2>
@@ -759,7 +634,6 @@
       </div>
     </section>
 
-    <!-- 3. Projects -->
     <section id="projects" data-word="Insights®" data-color="#8b6cf7">
       <h2 class="section-label">Projects.</h2>
       <p class="section-intro">Selected analytics, BI dashboards, and automation builds.</p>
@@ -782,7 +656,6 @@
       </div>
     </section>
 
-    <!-- 4. Skills -->
     <section id="skills" data-word="Stack®" data-color="#38bdf8">
       <div class="skills-wrap">
         <h2 class="section-label">Skills.</h2>
@@ -799,7 +672,6 @@
       </div>
     </section>
 
-    <!-- 5. Contact -->
     <section id="contact" data-word="Contact®" data-color="#a855f7">
       <h2 class="section-label">Contact.</h2>
       <p class="section-intro">Let's connect on data analytics, dashboards, or collaborations.</p>
@@ -813,21 +685,16 @@
             <span class="contact-link-label">LINKEDIN</span>
             <span>linkedin.com/in/sahil-khot-2458b72ba</span>
           </a>
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="contact-link-item hover-target">
+          <a href="https://github.com/sahil9118" target="_blank" rel="noopener noreferrer" class="contact-link-item hover-target">
             <span class="contact-link-label">GITHUB</span>
-            <span>github.com/sahil-khot</span>
+            <span>github.com/sahil9118</span>
           </a>
         </div>
 
         <form id="contact-form" class="glass-card contact-form">
-          <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-purple); margin-bottom: 4px;">
-            SEND A MESSAGE (AUTO-REPLY ENABLED)
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;" class="form-row-2">
-            <input type="text" name="from_name" placeholder="Your Name" required class="hover-target" />
-            <input type="email" name="reply_to" placeholder="Your Email" required class="hover-target" />
-          </div>
-          <textarea name="message" rows="3" placeholder="Your message for Sahil..." required class="hover-target"></textarea>
+          <input type="text" name="from_name" placeholder="Your Name" required class="hover-target" />
+          <input type="email" name="reply_to" placeholder="Your Email" required class="hover-target" />
+          <textarea name="message" rows="3" placeholder="Your Message..." required class="hover-target"></textarea>
           <button type="submit" class="submit-btn hover-target" id="send-btn">SEND MESSAGE</button>
           <div id="form-status" aria-live="polite"></div>
         </form>
@@ -838,44 +705,31 @@
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const isMobile = window.innerWidth <= 768;
+      const isLowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || window.innerWidth < 768;
+      if (isLowEnd) document.body.classList.add('low-end');
 
-      // =========================================
-      // 1. CUSTOM CURSOR
-      // =========================================
+      // 1. Custom Cursor (Desktop only)
       const dot = document.querySelector('.cursor-dot');
       const ring = document.querySelector('.cursor-ring');
       let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
       let ringX = mouseX, ringY = mouseY;
+      let normX = 0, normY = 0;
 
       window.addEventListener('mousemove', (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
-        if (dot) {
-          dot.style.left = mouseX + 'px';
-          dot.style.top = mouseY + 'px';
-        }
-      });
+        normX = (mouseX / window.innerWidth - 0.5) * 2;
+        normY = (mouseY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
 
-      function animateCursor() {
-        ringX += (mouseX - ringX) * 0.15;
-        ringY += (mouseY - ringY) * 0.15;
-        if (ring) {
-          ring.style.left = ringX + 'px';
-          ring.style.top = ringY + 'px';
-        }
-        if (!prefersReducedMotion) requestAnimationFrame(animateCursor);
+      if (!isLowEnd) {
+        document.querySelectorAll('.hover-target').forEach((el) => {
+          el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'), { passive: true });
+          el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'), { passive: true });
+        });
       }
-      if (!isMobile) animateCursor();
 
-      document.querySelectorAll('.hover-target').forEach((el) => {
-        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-      });
-
-      // =========================================
-      // 2. MENU OVERLAY
-      // =========================================
+      // 2. Menu Overlay
       const menuOverlay = document.getElementById('menu-overlay');
       document.getElementById('open-menu')?.addEventListener('click', () => {
         menuOverlay.classList.add('is-open');
@@ -895,30 +749,27 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // =========================================
-      // 3. THREE.JS 3D SCENE (LAZY INIT)
-      // =========================================
+      // 3. Three.js 3D Scene (Optimized)
       const canvas = document.getElementById('webgl-canvas');
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 2));
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: !isLowEnd,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, isLowEnd ? 1 : 1.5));
       renderer.setSize(window.innerWidth, window.innerHeight);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
       camera.position.set(0, 0, 8.5);
 
-      // Lighting
       scene.add(new THREE.AmbientLight(0x1a224a, 1.2));
       const rimLight = new THREE.DirectionalLight(0x4a6cf7, 2.4);
       rimLight.position.set(-4, 5, -3);
       scene.add(rimLight);
 
-      // Central Glowing Sphere (Fresnel Shader)
-      const sphereUniforms = {
-        uColor: { value: new THREE.Color('#4a6cf7') },
-        uTime: { value: 0 }
-      };
-
+      const sphereUniforms = { uColor: { value: new THREE.Color('#4a6cf7') } };
       const sphereMat = new THREE.ShaderMaterial({
         uniforms: sphereUniforms,
         vertexShader: `
@@ -938,18 +789,18 @@
           void main() {
             float fresnel = pow(1.0 - max(dot(vNormal, normalize(vView)), 0.0), 3.2);
             vec3 core = vec3(0.015, 0.018, 0.045);
-            vec3 col = mix(core, uColor * 1.4, fresnel);
-            gl_FragColor = vec4(col, 1.0);
+            gl_FragColor = vec4(mix(core, uColor * 1.4, fresnel), 1.0);
           }
         `
       });
 
-      const segs = isMobile ? 32 : 64;
+      const segs = isLowEnd ? 32 : 64;
       const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.75, segs, segs), sphereMat);
+      if (window.innerWidth <= 480) sphere.scale.setScalar(0.72);
       scene.add(sphere);
 
-      // Low-Poly Faceted Dark-Navy Crystal Behind Sphere
-      const crystalGeo = new THREE.IcosahedronGeometry(3.2, isMobile ? 0 : 1);
+      // Low-poly crystal (< 2000 triangles)
+      const crystalGeo = new THREE.IcosahedronGeometry(3.2, isLowEnd ? 0 : 1);
       const crystalMat = new THREE.MeshStandardMaterial({
         color: 0x0a0f2e,
         roughness: 0.6,
@@ -960,37 +811,64 @@
       crystal.position.set(0, 0, -2.5);
       scene.add(crystal);
 
-      // Mouse Parallax
-      let normX = 0, normY = 0;
-      window.addEventListener('mousemove', (e) => {
-        normX = (e.clientX / window.innerWidth - 0.5) * 2;
-        normY = (e.clientY / window.innerHeight - 0.5) * 2;
-      });
-
+      // Debounced Resize
+      let resizeTimer = 0;
       window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          const w = window.innerWidth, h = window.innerHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+          sphere.scale.setScalar(w <= 480 ? 0.72 : 1);
+        }, 120);
+      }, { passive: true });
+
+      // Single rAF Loop with Visibility & IntersectionObserver Pause
+      const clock = new THREE.Clock();
+      let isTabVisible = !document.hidden;
+      let isCanvasVisible = true;
+      let rafId = 0;
+
+      document.addEventListener('visibilitychange', () => {
+        isTabVisible = !document.hidden;
+        if (isTabVisible && isCanvasVisible && !rafId) renderLoop();
       });
 
-      const clock = new THREE.Clock();
+      const observer = new IntersectionObserver((entries) => {
+        isCanvasVisible = entries[0]?.isIntersecting ?? true;
+        if (isTabVisible && isCanvasVisible && !rafId) renderLoop();
+      });
+      observer.observe(canvas);
+
       function renderLoop() {
+        if (!isTabVisible || !isCanvasVisible) {
+          rafId = 0;
+          return;
+        }
+        rafId = requestAnimationFrame(renderLoop);
         const t = clock.getElapsedTime();
+
+        if (!isLowEnd && !prefersReducedMotion) {
+          ringX += (mouseX - ringX) * 0.15;
+          ringY += (mouseY - ringY) * 0.15;
+          if (dot) dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate3d(-50%, -50%, 0)`;
+          if (ring) ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate3d(-50%, -50%, 0)`;
+        }
+
         if (!prefersReducedMotion) {
           sphere.rotation.y = t * 0.15;
-          sphere.position.y = Math.sin(t * 0.9) * 0.14;
-          crystal.rotation.x = t * 0.06 + normY * 0.25;
-          crystal.rotation.y = t * 0.08 + normX * 0.25;
-          sphere.position.x += (normX * 0.35 - sphere.position.x) * 0.05;
+          sphere.position.y = Math.sin(t * 0.9) * 0.12;
+          crystal.rotation.x = t * 0.06 + normY * 0.2;
+          crystal.rotation.y = t * 0.08 + normX * 0.2;
+          sphere.position.x += (normX * 0.3 - sphere.position.x) * 0.05;
         }
+
         renderer.render(scene, camera);
-        requestAnimationFrame(renderLoop);
       }
       renderLoop();
 
-      // =========================================
-      // 4. GSAP SCROLLTRIGGER SECTION TRANSITIONS
-      // =========================================
+      // 4. GSAP ScrollTrigger
       if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
         gsap.registerPlugin(ScrollTrigger);
         const bgWord = document.getElementById('bg-word');
@@ -1000,49 +878,27 @@
             trigger: sec,
             start: 'top center',
             end: 'bottom center',
-            onEnter: () => updateSceneForSection(sec),
-            onEnterBack: () => updateSceneForSection(sec)
+            onEnter: () => updateScene(sec),
+            onEnterBack: () => updateScene(sec)
           });
-
-          if (!isMobile) {
-            gsap.from(sec.querySelectorAll('.glass-card, .section-label, .skill-pill'), {
-              y: 28,
-              opacity: 0,
-              duration: 0.7,
-              stagger: 0.08,
-              ease: 'power2.out',
-              scrollTrigger: { trigger: sec, start: 'top 78%' }
-            });
-          }
         });
 
-        function updateSceneForSection(sec) {
+        function updateScene(sec) {
           const word = sec.getAttribute('data-word');
           const color = sec.getAttribute('data-color');
           if (word && bgWord) bgWord.textContent = word;
           if (color) {
             const targetCol = new THREE.Color(color);
-            gsap.to(sphereUniforms.uColor.value, {
-              r: targetCol.r, g: targetCol.g, b: targetCol.b, duration: 0.8
-            });
-            gsap.to(rimLight.color, {
-              r: targetCol.r, g: targetCol.g, b: targetCol.b, duration: 0.8
-            });
+            gsap.to(sphereUniforms.uColor.value, { r: targetCol.r, g: targetCol.g, b: targetCol.b, duration: 0.7 });
+            gsap.to(rimLight.color, { r: targetCol.r, g: targetCol.g, b: targetCol.b, duration: 0.7 });
           }
         }
       }
 
-      // =========================================
-      // 5. EMAILJS AUTO-REPLY FORM
-      // =========================================
-      const EMAILJS_PUBLIC_KEY = 'bteedfZ-OkQQJCrcj';
-      const EMAILJS_SERVICE_ID = 'service_xd7mren';
-      const EMAILJS_TEMPLATE_ID = 'template_zrcsdw5';
-
+      // 5. EmailJS Auto-Reply Form
       if (window.emailjs) {
-        window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+        window.emailjs.init({ publicKey: 'bteedfZ-OkQQJCrcj' });
       }
-
       const form = document.getElementById('contact-form');
       const statusEl = document.getElementById('form-status');
       const sendBtn = document.getElementById('send-btn');
@@ -1052,7 +908,7 @@
         sendBtn.disabled = true;
         statusEl.textContent = 'Sending...';
         try {
-          await window.emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form);
+          await window.emailjs.sendForm('service_xd7mren', 'template_zrcsdw5', form);
           statusEl.textContent = 'Sent! A polite auto-reply has been sent to your email.';
           form.reset();
         } catch (err) {
