@@ -1211,3 +1211,33 @@ body::before {
     text-align: center;
   }
 }
+
+/* Smooth Scores / Education Section (#ise2k-4-2 & #ipgz5-4) */
+#ise2k-4-2 {
+  scroll-behavior: smooth;
+}
+
+#ipgz5-4 {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.45s ease,
+              box-shadow 0.45s ease,
+              background 0.45s ease !important;
+  will-change: transform;
+}
+
+#ipgz5-4:hover {
+  transform: translateY(-6px) scale(1.015) !important;
+}
+
+#ipgz5-4 .promo-badge,
+#ipgz5-4 .promo-title,
+#ipgz5-4 .promo-brand,
+#ipgz5-4 #i61hk {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.4s ease,
+              color 0.35s ease;
+}
+
+#ipgz5-4:hover #i61hk {
+  transform: translate(3px, -3px);
+}
