@@ -164,8 +164,8 @@ export function createDropScene(canvas) {
   const rockLeft = createRockWall(-1);
   const rockRight = createRockWall(1);
   if (isMobileInit) {
-    rockLeft.position.x = -5.3;
-    rockRight.position.x = 5.3;
+    rockLeft.position.x = -6.4;
+    rockRight.position.x = 6.4;
   }
   scene.add(rockLeft);
   scene.add(rockRight);
@@ -235,8 +235,8 @@ export function createDropScene(canvas) {
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, isPortraitMobile ? 1.35 : 1.75));
     renderer.setSize(w, h, false);
-    rockLeft.position.x = isPortraitMobile ? -5.3 : -6.8;
-    rockRight.position.x = isPortraitMobile ? 5.3 : 6.8;
+    rockLeft.position.x = isPortraitMobile ? -6.4 : -6.8;
+    rockRight.position.x = isPortraitMobile ? 6.4 : 6.8;
   }
 
   window.addEventListener('resize', handleResize);
