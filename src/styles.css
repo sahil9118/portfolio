@@ -1775,10 +1775,21 @@ body.view-desktop .footer-bottom-grid {
   width: 100%;
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1100px) {
   body.view-desktop .footer-bottom-grid {
-    grid-template-columns: minmax(210px, 1fr) minmax(280px, 360px) minmax(210px, 1fr);
-    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  body.view-desktop .footer-contact-form {
+    grid-column: 1 / -1;
+    order: -1;
+    max-width: 460px;
+    justify-self: center;
+  }
+
+  body.view-desktop #icjns {
+    width: 268px;
   }
 }
 
