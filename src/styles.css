@@ -1373,7 +1373,7 @@ body {
   right: auto;
   bottom: auto;
   transform: none;
-  margin-top: 28px;
+  margin-top: 36px;
 }
 
 #ipgz5-2.is-scrolled-out {
@@ -1442,7 +1442,7 @@ body.view-mobile #i7fsr {
 body.view-mobile #ise2k-4 {
   height: auto;
   min-height: clamp(500px, 76dvh, 640px);
-  padding: 40px 16px 20px;
+  padding: 24px 16px;
 }
 
 body.view-mobile .story-heading {

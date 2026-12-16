@@ -221,9 +221,17 @@ export function createDropScene(canvas) {
 
   let scrollProgress = 0;
   let targetScroll = 0;
+  let heroCenterRatio = 0.5;
 
   function setScrollProgress(p) {
     targetScroll = Math.max(0, Math.min(1, p));
+  }
+
+  function setHeroCenterY(docCenterY) {
+    const h = getCanvasSize().h;
+    if (h > 0 && Number.isFinite(docCenterY)) {
+      heroCenterRatio = Math.max(0.15, Math.min(0.75, docCenterY / h));
+    }
   }
 
   function handleResize() {
@@ -257,18 +265,21 @@ export function createDropScene(canvas) {
     const damp = 1 - Math.exp(-12 * Math.max(dt, 0.001));
     scrollProgress += (targetScroll - scrollProgress) * damp;
 
-    // Responsive framing on narrow portrait mobile screens
+    // Responsive framing + align 3D sphere directly behind Hero name at scroll = 0
     const isPortrait = camera.aspect < 0.85;
     const mobileZOffset = isPortrait ? (0.85 - camera.aspect) * 6.5 : 0;
-    const mobileHeroOrbLift = isPortrait ? THREE.MathUtils.lerp(0.55, 0.1, scrollProgress) : 0;
+    const startZ = 11.0 + mobileZOffset;
+    const halfWorldHeight = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * startZ;
+    const heroNdcY = 1 - 2 * heroCenterRatio;
+    const orbStartY = THREE.MathUtils.clamp(1.2 + heroNdcY * halfWorldHeight, 0.5, 4.8);
 
     // Camera descends through canyon
     camera.position.y = THREE.MathUtils.lerp(1.5, -8.8, scrollProgress);
     camera.position.z = THREE.MathUtils.lerp(11.0, 9.2, scrollProgress) + mobileZOffset;
     camera.lookAt(0, THREE.MathUtils.lerp(1.2, -9.2, scrollProgress), 0);
 
-    // Orb follows descent and ignites into iridescent glow
-    orb.position.y = THREE.MathUtils.lerp(1.2, -8.4, scrollProgress) + mobileHeroOrbLift;
+    // Orb starts directly behind Hero name and smoothly descends along scroll
+    orb.position.y = THREE.MathUtils.lerp(orbStartY, -8.4, scrollProgress);
     const glowFactor = THREE.MathUtils.smoothstep(scrollProgress, 0.2, 0.62);
     orbUniforms.uGlow.value = glowFactor;
     orbUniforms.uTime.value = elapsed;
@@ -276,7 +287,7 @@ export function createDropScene(canvas) {
     orbGlowLight.intensity = glowFactor * 14.0;
 
     // Design® plane fades as we descend
-    designPlane.position.y = 2.55 + mobileHeroOrbLift;
+    designPlane.position.y = orbStartY + 1.35;
     designPlane.material.opacity = Math.max(0, 0.7 * (1 - scrollProgress * 3.5));
 
     // Ring sweeps diagonally up
@@ -290,6 +301,7 @@ export function createDropScene(canvas) {
 
   return {
     setScrollProgress,
+    setHeroCenterY,
     destroy() {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);

@@ -24,11 +24,13 @@ const loadInterval = setInterval(() => {
   }
 }, 120);
 
-// 3. Lenis Smooth Scroll + Scroll-Driven UI (Desktop smoothWheel, Native touch on Mobile)
+// 3. Lenis Smooth Scroll + Scroll-Driven UI (Desktop & Mobile)
 const lenis = new Lenis({
   lerp: 0.09,
   smoothWheel: true,
-  syncTouch: false,
+  syncTouch: true,
+  syncTouchLerp: 0.1,
+  touchMultiplier: 1.35,
   wheelMultiplier: 1.0,
 });
 
@@ -36,30 +38,26 @@ const heroHeadline = document.getElementById('ipgz5');
 const heroScrollCue = document.getElementById('ipgz5-2');
 const finalSection = document.getElementById('ise2k-4-2');
 let isFinalInView = false;
-let wasHeroHidden = false;
-let wasFinalVisible = false;
-let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-
-function refreshScrollBounds() {
-  cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-}
 
 function updateScrollUI(progress) {
   dropScene.setScrollProgress(progress);
 
   // Hero elements fade/slide out as user scrolls past Section 1
-  const shouldHideHero = progress > 0.012;
-  if (shouldHideHero !== wasHeroHidden) {
-    wasHeroHidden = shouldHideHero;
-    heroHeadline?.classList.toggle('is-scrolled-out', shouldHideHero);
-    heroScrollCue?.classList.toggle('is-scrolled-out', shouldHideHero);
+  if (progress > 0.012) {
+    heroHeadline?.classList.add('is-scrolled-out');
+    heroScrollCue?.classList.add('is-scrolled-out');
+  } else {
+    heroHeadline?.classList.remove('is-scrolled-out');
+    heroScrollCue?.classList.remove('is-scrolled-out');
   }
 
   // Final section mounts when visible in viewport or scrolled near the bottom
-  const shouldShowFinal = isFinalInView || progress >= 0.72;
-  if (shouldShowFinal !== wasFinalVisible) {
-    wasFinalVisible = shouldShowFinal;
-    finalSection?.classList.toggle('is-visible', shouldShowFinal);
+  const rect = finalSection?.getBoundingClientRect();
+  const inViewport = rect ? rect.top < window.innerHeight * 0.92 && rect.bottom > 0 : false;
+  if (isFinalInView || inViewport || progress >= 0.72) {
+    finalSection?.classList.add('is-visible');
+  } else {
+    finalSection?.classList.remove('is-visible');
   }
 }
 
@@ -67,12 +65,11 @@ if (finalSection && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       isFinalInView = entries.some((entry) => entry.isIntersecting);
-      if (isFinalInView && !wasFinalVisible) {
-        wasFinalVisible = true;
+      if (isFinalInView) {
         finalSection.classList.add('is-visible');
       }
     },
-    { threshold: 0.08 }
+    { threshold: 0.12 }
   );
   observer.observe(finalSection);
 }
@@ -81,16 +78,11 @@ lenis.on('scroll', ({ progress }) => {
   updateScrollUI(progress);
 });
 
-let scrollTickPending = false;
 window.addEventListener(
   'scroll',
   () => {
-    if (scrollTickPending) return;
-    scrollTickPending = true;
-    requestAnimationFrame(() => {
-      scrollTickPending = false;
-      updateScrollUI(window.scrollY / cachedMaxScroll);
-    });
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    updateScrollUI(window.scrollY / maxScroll);
   },
   { passive: true }
 );
@@ -101,18 +93,26 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// 3b. Responsive Mobile / Desktop Layout Synchronization
+// 3b. Responsive Mobile / Desktop Layout Synchronization & Hero Orb Alignment
+function syncHeroOrbAlignment() {
+  if (!heroHeadline) return;
+  const rect = heroHeadline.getBoundingClientRect();
+  const docCenterY = rect.top + window.scrollY + rect.height * 0.5;
+  dropScene.setHeroCenterY(docCenterY);
+}
+
 function syncResponsiveLayout() {
   const isDesktop = window.innerWidth >= 900;
   document.body.classList.toggle('view-desktop', isDesktop);
   document.body.classList.toggle('view-mobile', !isDesktop);
-  refreshScrollBounds();
   lenis.resize();
+  requestAnimationFrame(syncHeroOrbAlignment);
 }
 
 syncResponsiveLayout();
 window.addEventListener('resize', syncResponsiveLayout);
-window.addEventListener('load', refreshScrollBounds);
+window.addEventListener('load', syncHeroOrbAlignment);
+document.fonts?.ready?.then(syncHeroOrbAlignment);
 
 // 4. Full-Screen Menu Overlay
 const menuBtn = document.getElementById('iz27l');
