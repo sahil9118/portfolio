@@ -1672,43 +1672,59 @@ body.view-mobile #iz3qu #i7ibo-github {
 }
 
 /* ==========================================================================
-   DESKTOP VIEW (Manual Toggle: body.view-desktop)
-   Compact, balanced typography & spacing — zero wasted vertical voids
+   DESKTOP VIEW (body.view-desktop)
+   Full-scale typography & spacious scrollable flow for 3D descent
    ========================================================================== */
 body.view-desktop #ise2k-4 {
   height: auto;
-  min-height: clamp(500px, 72dvh, 660px);
-  padding: 48px 24px 24px;
+  min-height: 100dvh;
+  padding: 56px 24px 32px;
 }
 
 body.view-desktop #izvvl-5 {
-  font-size: clamp(2.4rem, 4vw, 3.5rem);
-  line-height: 1.1;
+  font-size: clamp(2.8rem, 4.8vw, 4.3rem);
+  line-height: 1.08;
 }
 
 body.view-desktop #izvvl-2-4 {
-  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-size: clamp(1.65rem, 2.7vw, 2.45rem);
   line-height: 1.2;
+}
+
+body.view-desktop .story-heading {
+  font-size: 34px;
+  margin-bottom: 16px;
+}
+
+body.view-desktop .summary-lead {
+  font-size: 15.5px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+body.view-desktop .exp-card {
+  padding: 18px 20px;
 }
 
 body.view-desktop .desktop-split-row,
 body.view-desktop #ise2k-3,
 body.view-desktop #ise2k-4-2 {
-  width: min(1120px, calc(100% - 64px));
+  width: min(1160px, calc(100% - 64px));
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Experience & Skills side-by-side: eliminates large vertical gap */
+/* Experience & Skills side-by-side with comfortable spacing */
 body.view-desktop .desktop-split-row {
+  margin-top: 64px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  gap: 36px;
   align-items: start;
 }
 
 body.view-desktop #izvvl-2-2 {
-  padding: 16px 18px;
+  padding: 20px 22px;
   border: 1px solid var(--ui-border);
   border-radius: 14px;
   background: rgba(12, 10, 20, 0.55);
@@ -1716,53 +1732,57 @@ body.view-desktop #izvvl-2-2 {
   -webkit-backdrop-filter: blur(12px);
 }
 
+body.view-desktop #izvvl-2-2 .skill-group {
+  margin-bottom: 14px;
+}
+
 body.view-desktop #izvvl-2-2 .skill-group:last-child {
   margin-bottom: 0;
 }
 
 body.view-desktop #ise2k-3 {
-  margin-top: 56px;
+  margin-top: 110px;
 }
 
 body.view-desktop .projects-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px !important;
+  gap: 18px !important;
   max-width: 100%;
 }
 
 body.view-desktop .project-card {
-  padding: 15px 18px;
+  padding: 18px 20px;
 }
 
 body.view-desktop .project-title {
-  font-size: 14px;
+  font-size: 15.5px;
 }
 
 body.view-desktop .project-desc {
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
 
-/* Compact, balanced Desktop Final Section (#ise2k-4-2) */
+/* Spacious, scrollable Desktop Final Section (#ise2k-4-2) */
 body.view-desktop #ise2k-4-2 {
-  margin-top: 56px;
-  min-height: auto;
+  margin-top: 120px;
+  min-height: clamp(620px, 76dvh, 840px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 40px;
-  padding: 24px 0 80px;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 48px 0 64px;
 }
 
 body.view-desktop #izvvl-5-3,
 body.view-desktop #imw6j {
-  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-size: clamp(2.4rem, 3.8vw, 3.35rem);
   line-height: 1.1;
 }
 
 body.view-desktop #iwjrq,
 body.view-desktop #izvvl-2-4-2 {
-  font-size: clamp(2.15rem, 3.5vw, 3.1rem);
+  font-size: clamp(2.6rem, 4.1vw, 3.6rem);
   line-height: 1.1;
   margin-top: 0;
 }
