@@ -1446,16 +1446,50 @@ body.view-mobile #ise2k-4 {
 }
 
 body.view-mobile .story-heading {
-  font-size: 26px;
-  margin-bottom: 8px;
+  font-size: 30px;
+  margin-bottom: 12px;
 }
 
 body.view-mobile .summary-lead {
-  margin-bottom: 10px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+body.view-mobile .exp-card {
+  padding: 16px 18px;
+}
+
+body.view-mobile .exp-role {
+  font-size: 18px;
+}
+
+body.view-mobile .exp-company {
+  font-size: 13.5px;
+  margin: 4px 0 10px;
+}
+
+body.view-mobile .exp-list {
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
 body.view-mobile .skill-group {
+  margin-bottom: 12px;
+}
+
+body.view-mobile .skill-cat {
+  font-size: 12px;
   margin-bottom: 8px;
+}
+
+body.view-mobile .skill-pills {
+  gap: 8px;
+}
+
+body.view-mobile .skill-pills span {
+  font-size: 13.5px;
+  padding: 6px 13px;
 }
 
 body.view-mobile .skill-group:last-child {
@@ -1519,12 +1553,22 @@ body.view-mobile #ise2k-3 {
 
 body.view-mobile .projects-grid {
   grid-template-columns: 1fr;
-  gap: 10px !important;
+  gap: 12px !important;
   max-width: 100%;
 }
 
 body.view-mobile .project-card {
-  padding: 13px 15px;
+  padding: 16px 18px;
+}
+
+body.view-mobile .project-title {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+body.view-mobile .project-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
 }
 
 body.view-mobile #ise2k-4-2 {
@@ -1694,18 +1738,32 @@ body.view-desktop #izvvl-2-4 {
 }
 
 body.view-desktop .story-heading {
-  font-size: 34px;
-  margin-bottom: 16px;
+  font-size: 38px;
+  margin-bottom: 18px;
 }
 
 body.view-desktop .summary-lead {
-  font-size: 15.5px;
-  line-height: 1.6;
-  margin-bottom: 16px;
+  font-size: 16.5px;
+  line-height: 1.62;
+  margin-bottom: 18px;
 }
 
 body.view-desktop .exp-card {
-  padding: 18px 20px;
+  padding: 20px 22px;
+}
+
+body.view-desktop .exp-role {
+  font-size: 19px;
+}
+
+body.view-desktop .exp-company {
+  font-size: 14px;
+  margin: 4px 0 10px;
+}
+
+body.view-desktop .exp-list {
+  font-size: 14.5px;
+  line-height: 1.58;
 }
 
 body.view-desktop .desktop-split-row,
@@ -1726,7 +1784,7 @@ body.view-desktop .desktop-split-row {
 }
 
 body.view-desktop #izvvl-2-2 {
-  padding: 20px 22px;
+  padding: 22px 24px;
   border: 1px solid var(--ui-border);
   border-radius: 14px;
   background: rgba(12, 10, 20, 0.55);
@@ -1735,7 +1793,21 @@ body.view-desktop #izvvl-2-2 {
 }
 
 body.view-desktop #izvvl-2-2 .skill-group {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+body.view-desktop #izvvl-2-2 .skill-cat {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+body.view-desktop #izvvl-2-2 .skill-pills {
+  gap: 8px;
+}
+
+body.view-desktop #izvvl-2-2 .skill-pills span {
+  font-size: 13.5px;
+  padding: 6px 14px;
 }
 
 body.view-desktop #izvvl-2-2 .skill-group:last-child {
@@ -1753,15 +1825,17 @@ body.view-desktop .projects-grid {
 }
 
 body.view-desktop .project-card {
-  padding: 18px 20px;
+  padding: 20px 22px;
 }
 
 body.view-desktop .project-title {
-  font-size: 15.5px;
+  font-size: 16.5px;
+  margin-bottom: 6px;
 }
 
 body.view-desktop .project-desc {
-  font-size: 13.5px;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 /* Spacious, scrollable Desktop Final Section (#ise2k-4-2) */
