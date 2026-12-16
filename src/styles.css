@@ -1441,7 +1441,7 @@ body.view-mobile #i7fsr {
 
 body.view-mobile #ise2k-4 {
   height: auto;
-  min-height: clamp(500px, 76dvh, 640px);
+  min-height: 100dvh;
   padding: 24px 16px;
 }
 
