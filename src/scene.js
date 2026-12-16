@@ -5,14 +5,22 @@ import * as THREE from 'three';
  * and scroll-driven camera sequence matching The Drop.
  */
 export function createDropScene(canvas) {
-  const isMobileViewport = window.innerWidth < 900;
+  function getCanvasSize() {
+    const w = canvas.parentElement?.clientWidth || window.innerWidth;
+    const h = canvas.parentElement?.clientHeight || window.innerHeight;
+    return { w: Math.max(1, w), h: Math.max(1, h) };
+  }
+
+  const initSize = getCanvasSize();
+  const isMobileInit = initSize.w / initSize.h < 0.85;
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: !isMobileViewport,
+    antialias: !isMobileInit,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileViewport ? 1.25 : 1.75));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileInit ? 1.35 : 1.75));
+  renderer.setSize(initSize.w, initSize.h, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
 
@@ -21,8 +29,8 @@ export function createDropScene(canvas) {
   scene.fog = new THREE.FogExp2(0x040308, 0.042);
 
   const camera = new THREE.PerspectiveCamera(
-    45,
-    window.innerWidth / window.innerHeight,
+    isMobileInit ? 52 : 45,
+    initSize.w / initSize.h,
     0.1,
     120
   );
@@ -97,10 +105,7 @@ export function createDropScene(canvas) {
     `,
   });
 
-  const orb = new THREE.Mesh(
-    new THREE.SphereGeometry(1.85, isMobileViewport ? 36 : 64, isMobileViewport ? 36 : 64),
-    orbMaterial
-  );
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(1.85, 64, 64), orbMaterial);
   orb.position.set(0, 1.2, 0);
   scene.add(orb);
 
@@ -138,14 +143,7 @@ export function createDropScene(canvas) {
   });
 
   function createRockWall(side) {
-    const geo = new THREE.BoxGeometry(
-      8,
-      28,
-      14,
-      isMobileViewport ? 6 : 10,
-      isMobileViewport ? 14 : 24,
-      isMobileViewport ? 6 : 10
-    );
+    const geo = new THREE.BoxGeometry(8, 28, 14, 10, 24, 10);
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
@@ -163,8 +161,14 @@ export function createDropScene(canvas) {
     return mesh;
   }
 
-  scene.add(createRockWall(-1));
-  scene.add(createRockWall(1));
+  const rockLeft = createRockWall(-1);
+  const rockRight = createRockWall(1);
+  if (isMobileInit) {
+    rockLeft.position.x = -5.3;
+    rockRight.position.x = 5.3;
+  }
+  scene.add(rockLeft);
+  scene.add(rockRight);
 
   // Foreground / water-level rock islets
   const isletGeo = new THREE.DodecahedronGeometry(1.6, 1);
@@ -184,16 +188,13 @@ export function createDropScene(canvas) {
     transparent: true,
     opacity: 0.85,
   });
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(3.4, 0.035, isMobileViewport ? 10 : 16, isMobileViewport ? 64 : 120),
-    ringMat
-  );
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.035, 16, 120), ringMat);
   ring.position.set(0, -5.5, 2.2);
   ring.rotation.set(Math.PI * 0.38, -0.35, 0.25);
   scene.add(ring);
 
   // 5. Reflective Black Water Plane
-  const waterGeo = new THREE.PlaneGeometry(60, 60, isMobileViewport ? 10 : 32, isMobileViewport ? 10 : 32);
+  const waterGeo = new THREE.PlaneGeometry(60, 60, 32, 32);
   const waterMat = new THREE.MeshStandardMaterial({
     color: 0x050508,
     roughness: 0.14,
@@ -226,14 +227,20 @@ export function createDropScene(canvas) {
   }
 
   function handleResize() {
-    const mobile = window.innerWidth < 900;
-    camera.aspect = window.innerWidth / window.innerHeight;
+    const { w, h } = getCanvasSize();
+    const aspect = w / h;
+    const isPortraitMobile = aspect < 0.85;
+    camera.fov = isPortraitMobile ? 52 : 45;
+    camera.aspect = aspect;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.25 : 1.75));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isPortraitMobile ? 1.35 : 1.75));
+    renderer.setSize(w, h, false);
+    rockLeft.position.x = isPortraitMobile ? -5.3 : -6.8;
+    rockRight.position.x = isPortraitMobile ? 5.3 : 6.8;
   }
 
   window.addEventListener('resize', handleResize);
+  window.visualViewport?.addEventListener('resize', handleResize);
 
   const clock = new THREE.Clock();
   let rafId = 0;
@@ -250,8 +257,10 @@ export function createDropScene(canvas) {
     const damp = 1 - Math.exp(-12 * Math.max(dt, 0.001));
     scrollProgress += (targetScroll - scrollProgress) * damp;
 
-    // Responsive camera distance on narrow mobile screens
-    const mobileZOffset = camera.aspect < 0.85 ? (0.85 - camera.aspect) * 7.5 : 0;
+    // Responsive framing on narrow portrait mobile screens
+    const isPortrait = camera.aspect < 0.85;
+    const mobileZOffset = isPortrait ? (0.85 - camera.aspect) * 6.5 : 0;
+    const mobileHeroOrbLift = isPortrait ? THREE.MathUtils.lerp(0.55, 0.1, scrollProgress) : 0;
 
     // Camera descends through canyon
     camera.position.y = THREE.MathUtils.lerp(1.5, -8.8, scrollProgress);
@@ -259,14 +268,15 @@ export function createDropScene(canvas) {
     camera.lookAt(0, THREE.MathUtils.lerp(1.2, -9.2, scrollProgress), 0);
 
     // Orb follows descent and ignites into iridescent glow
-    orb.position.y = THREE.MathUtils.lerp(1.2, -8.4, scrollProgress);
-    const glowFactor = THREE.MathUtils.smoothstep(scrollProgress, 0.25, 0.65);
+    orb.position.y = THREE.MathUtils.lerp(1.2, -8.4, scrollProgress) + mobileHeroOrbLift;
+    const glowFactor = THREE.MathUtils.smoothstep(scrollProgress, 0.2, 0.62);
     orbUniforms.uGlow.value = glowFactor;
     orbUniforms.uTime.value = elapsed;
     orbGlowLight.position.copy(orb.position);
     orbGlowLight.intensity = glowFactor * 14.0;
 
     // Design® plane fades as we descend
+    designPlane.position.y = 2.55 + mobileHeroOrbLift;
     designPlane.material.opacity = Math.max(0, 0.7 * (1 - scrollProgress * 3.5));
 
     // Ring sweeps diagonally up
@@ -283,6 +293,7 @@ export function createDropScene(canvas) {
     destroy() {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
+      window.visualViewport?.removeEventListener('resize', handleResize);
       renderer.dispose();
     },
   };
