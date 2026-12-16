@@ -24,13 +24,12 @@ const loadInterval = setInterval(() => {
   }
 }, 120);
 
-// 3. Lenis Smooth Scroll + Scroll-Driven UI (Desktop & Mobile)
+// 3. Lenis Smooth Scroll (Desktop wheel) + Native Hardware Touch Scroll (Mobile)
+const isTouchDevice = window.matchMedia?.('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
 const lenis = new Lenis({
-  lerp: 0.09,
-  smoothWheel: true,
-  syncTouch: true,
-  syncTouchLerp: 0.1,
-  touchMultiplier: 1.35,
+  lerp: 0.1,
+  smoothWheel: !isTouchDevice,
+  syncTouch: false,
   wheelMultiplier: 1.0,
 });
 
@@ -38,26 +37,30 @@ const heroHeadline = document.getElementById('ipgz5');
 const heroScrollCue = document.getElementById('ipgz5-2');
 const finalSection = document.getElementById('ise2k-4-2');
 let isFinalInView = false;
+let wasHeroHidden = false;
+let wasFinalVisible = false;
+let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+function refreshScrollBounds() {
+  cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+}
 
 function updateScrollUI(progress) {
   dropScene.setScrollProgress(progress);
 
-  // Hero elements fade/slide out as user scrolls past Section 1
-  if (progress > 0.012) {
-    heroHeadline?.classList.add('is-scrolled-out');
-    heroScrollCue?.classList.add('is-scrolled-out');
-  } else {
-    heroHeadline?.classList.remove('is-scrolled-out');
-    heroScrollCue?.classList.remove('is-scrolled-out');
+  // Hero elements fade/slide out as user scrolls past Section 1 (only mutate DOM on state change)
+  const shouldHideHero = progress > 0.015;
+  if (shouldHideHero !== wasHeroHidden) {
+    wasHeroHidden = shouldHideHero;
+    heroHeadline?.classList.toggle('is-scrolled-out', shouldHideHero);
+    heroScrollCue?.classList.toggle('is-scrolled-out', shouldHideHero);
   }
 
-  // Final section mounts when visible in viewport or scrolled near the bottom
-  const rect = finalSection?.getBoundingClientRect();
-  const inViewport = rect ? rect.top < window.innerHeight * 0.92 && rect.bottom > 0 : false;
-  if (isFinalInView || inViewport || progress >= 0.72) {
-    finalSection?.classList.add('is-visible');
-  } else {
-    finalSection?.classList.remove('is-visible');
+  // Final section mounts via IntersectionObserver or near bottom (no per-scroll reflow!)
+  const shouldShowFinal = isFinalInView || progress >= 0.72;
+  if (shouldShowFinal !== wasFinalVisible) {
+    wasFinalVisible = shouldShowFinal;
+    finalSection?.classList.toggle('is-visible', shouldShowFinal);
   }
 }
 
@@ -65,33 +68,41 @@ if (finalSection && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       isFinalInView = entries.some((entry) => entry.isIntersecting);
-      if (isFinalInView) {
+      if (isFinalInView && !wasFinalVisible) {
+        wasFinalVisible = true;
         finalSection.classList.add('is-visible');
       }
     },
-    { threshold: 0.12 }
+    { threshold: 0.08 }
   );
   observer.observe(finalSection);
 }
 
-lenis.on('scroll', ({ progress }) => {
-  updateScrollUI(progress);
-});
+if (!isTouchDevice) {
+  lenis.on('scroll', ({ progress }) => {
+    updateScrollUI(progress);
+  });
 
-window.addEventListener(
-  'scroll',
-  () => {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    updateScrollUI(window.scrollY / maxScroll);
-  },
-  { passive: true }
-);
-
-function raf(time) {
-  lenis.raf(time);
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
   requestAnimationFrame(raf);
+} else {
+  let scrollTickPending = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (scrollTickPending) return;
+      scrollTickPending = true;
+      requestAnimationFrame(() => {
+        scrollTickPending = false;
+        updateScrollUI(window.scrollY / cachedMaxScroll);
+      });
+    },
+    { passive: true }
+  );
 }
-requestAnimationFrame(raf);
 
 // 3b. Responsive Mobile / Desktop Layout Synchronization & Hero Orb Alignment
 function syncHeroOrbAlignment() {
@@ -99,19 +110,30 @@ function syncHeroOrbAlignment() {
   const rect = heroHeadline.getBoundingClientRect();
   const docCenterY = rect.top + window.scrollY + rect.height * 0.5;
   dropScene.setHeroCenterY(docCenterY);
+  refreshScrollBounds();
 }
 
-function syncResponsiveLayout() {
-  const isDesktop = window.innerWidth >= 900;
+let lastInnerWidth = -1;
+let resizeRaf = 0;
+
+function syncResponsiveLayout(force = false) {
+  const w = window.innerWidth;
+  if (!force && w === lastInnerWidth) {
+    refreshScrollBounds();
+    return;
+  }
+  lastInnerWidth = w;
+  const isDesktop = w >= 900;
   document.body.classList.toggle('view-desktop', isDesktop);
   document.body.classList.toggle('view-mobile', !isDesktop);
-  lenis.resize();
-  requestAnimationFrame(syncHeroOrbAlignment);
+  if (!isTouchDevice) lenis.resize();
+  cancelAnimationFrame(resizeRaf);
+  resizeRaf = requestAnimationFrame(syncHeroOrbAlignment);
 }
 
-syncResponsiveLayout();
-window.addEventListener('resize', syncResponsiveLayout);
-window.addEventListener('load', syncHeroOrbAlignment);
+syncResponsiveLayout(true);
+window.addEventListener('resize', () => syncResponsiveLayout(false), { passive: true });
+window.addEventListener('load', () => syncResponsiveLayout(true));
 document.fonts?.ready?.then(syncHeroOrbAlignment);
 
 // 4. Full-Screen Menu Overlay
@@ -122,13 +144,15 @@ const menuOverlay = document.getElementById('iz3qu');
 function openMenu() {
   menuOverlay?.classList.add('is-open');
   menuOverlay?.setAttribute('aria-hidden', 'false');
-  lenis.stop();
+  document.documentElement.style.overflow = 'hidden';
+  if (!isTouchDevice) lenis.stop();
 }
 
 function closeMenu() {
   menuOverlay?.classList.remove('is-open');
   menuOverlay?.setAttribute('aria-hidden', 'true');
-  lenis.start();
+  document.documentElement.style.overflow = '';
+  if (!isTouchDevice) lenis.start();
 }
 
 menuBtn?.addEventListener('click', openMenu);

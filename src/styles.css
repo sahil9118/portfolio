@@ -2015,3 +2015,35 @@ body.view-desktop #iz3qu #ilszi {
   line-height: 1.15;
   max-width: 640px;
 }
+
+
+/* Touch-Device GPU Smoothness (applies in BOTH Mobile View and Phone Desktop Mode) */
+@media (hover: none) and (pointer: coarse) {
+  .exp-card,
+  .skill-pills span,
+  .project-card,
+  #izvvl-2-2,
+  #icjns,
+  #i61hk,
+  .footer-contact-form,
+  #iz27l,
+  #i6ekg,
+  #iz3qu,
+  .hero-github-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(11, 15, 30, 0.84) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42) !important;
+  }
+
+  #iz3qu {
+    background: rgba(5, 7, 17, 0.96) !important;
+  }
+
+  .project-card:hover,
+  #ise2k-4-2.is-visible #ipgz5-4:hover,
+  #iz27l:hover,
+  #i6ekg:hover {
+    transform: none !important;
+  }
+}

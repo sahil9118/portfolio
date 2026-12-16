@@ -12,14 +12,17 @@ export function createDropScene(canvas) {
   }
 
   const initSize = getCanvasSize();
+  const isTouchHardware =
+    window.matchMedia?.('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
   const isMobileInit = initSize.w / initSize.h < 0.85;
+  const useLightGpu = isTouchHardware || isMobileInit;
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: !isMobileInit,
+    antialias: !useLightGpu,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileInit ? 1.35 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, useLightGpu ? 1.2 : 1.75));
   renderer.setSize(initSize.w, initSize.h, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -105,7 +108,10 @@ export function createDropScene(canvas) {
     `,
   });
 
-  const orb = new THREE.Mesh(new THREE.SphereGeometry(1.85, 64, 64), orbMaterial);
+  const orb = new THREE.Mesh(
+    new THREE.SphereGeometry(1.85, useLightGpu ? 36 : 64, useLightGpu ? 36 : 64),
+    orbMaterial
+  );
   orb.position.set(0, 1.2, 0);
   scene.add(orb);
 
@@ -143,7 +149,14 @@ export function createDropScene(canvas) {
   });
 
   function createRockWall(side) {
-    const geo = new THREE.BoxGeometry(8, 28, 14, 10, 24, 10);
+    const geo = new THREE.BoxGeometry(
+      8,
+      28,
+      14,
+      useLightGpu ? 6 : 10,
+      useLightGpu ? 14 : 24,
+      useLightGpu ? 6 : 10
+    );
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
@@ -188,13 +201,21 @@ export function createDropScene(canvas) {
     transparent: true,
     opacity: 0.85,
   });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.035, 16, 120), ringMat);
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(3.4, 0.035, useLightGpu ? 10 : 16, useLightGpu ? 64 : 120),
+    ringMat
+  );
   ring.position.set(0, -5.5, 2.2);
   ring.rotation.set(Math.PI * 0.38, -0.35, 0.25);
   scene.add(ring);
 
   // 5. Reflective Black Water Plane
-  const waterGeo = new THREE.PlaneGeometry(60, 60, 32, 32);
+  const waterGeo = new THREE.PlaneGeometry(
+    60,
+    60,
+    useLightGpu ? 10 : 32,
+    useLightGpu ? 10 : 32
+  );
   const waterMat = new THREE.MeshStandardMaterial({
     color: 0x050508,
     roughness: 0.14,
@@ -234,17 +255,32 @@ export function createDropScene(canvas) {
     }
   }
 
-  function handleResize() {
+  let lastResizeW = initSize.w;
+  let lastResizeH = initSize.h;
+  let resizePending = false;
+
+  function applyResize() {
+    resizePending = false;
     const { w, h } = getCanvasSize();
+    if (w === lastResizeW && h === lastResizeH) return;
+    lastResizeW = w;
+    lastResizeH = h;
     const aspect = w / h;
     const isPortraitMobile = aspect < 0.85;
+    const light = isTouchHardware || isPortraitMobile;
     camera.fov = isPortraitMobile ? 52 : 45;
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isPortraitMobile ? 1.35 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, light ? 1.2 : 1.75));
     renderer.setSize(w, h, false);
     rockLeft.position.x = isPortraitMobile ? -6.4 : -6.8;
     rockRight.position.x = isPortraitMobile ? 6.4 : 6.8;
+  }
+
+  function handleResize() {
+    if (resizePending) return;
+    resizePending = true;
+    requestAnimationFrame(applyResize);
   }
 
   window.addEventListener('resize', handleResize);
